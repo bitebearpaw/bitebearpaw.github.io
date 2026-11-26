@@ -20,10 +20,19 @@ code,pre,.mono{font-family:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monos
 .home:hover{color:var(--accent)}
 header h1{margin:6px 0 0;font-size:clamp(24px,4.5vw,34px)}
 header p{margin:4px 0 0;color:var(--ink2)}
-nav.chaps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
-nav.chaps button{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav.chaps{display:flex;gap:8px;margin:22px 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav.chaps button{font:inherit;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:1px;flex:1 1 auto}
+nav.chaps button:hover{border-color:var(--accent)}
+nav.chaps .no{font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:4px}
+nav.chaps .nm{font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap}
+nav.chaps .bs{font-size:12px;font-weight:700;color:var(--ok)}
 nav.chaps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-nav.chaps button small{opacity:.8;margin-left:4px}
+nav.chaps button.on .no,nav.chaps button.on .bs{color:#fff;opacity:.9}
+@media (max-width:760px){
+  nav.chaps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:10px 16px}
+  nav.chaps::-webkit-scrollbar{display:none}
+  nav.chaps button{flex:0 0 auto;min-width:112px;scroll-snap-align:start}
+}
 h2{font-size:22px;margin:22px 0 4px}
 .sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;scroll-margin-top:80px}
@@ -347,8 +356,13 @@ let cur = CH[0].id, armed = false;
 function renderNav() {
   document.getElementById("chaps").innerHTML = CH.map(c => {
     const b = best(c.id);
-    return `<button class="${c.id === cur ? "on" : ""}" data-id="${c.id}">第 ${c.id.slice(2)} 章${b !== null ? `<small>★${b}</small>` : ""}</button>`;
+    const [no, nm] = c.title.split("　");
+    return `<button class="${c.id === cur ? "on" : ""}" data-id="${c.id}" title="${esc(c.title)}">
+      <span class="no"><span>${esc(no)}</span>${b !== null ? `<span class="bs">★ ${b}</span>` : ""}</span>
+      <span class="nm">${esc(nm)}</span></button>`;
   }).join("");
+  const on = document.querySelector("nav.chaps button.on");
+  if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
 function render() {
