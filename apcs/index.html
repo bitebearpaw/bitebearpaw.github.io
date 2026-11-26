@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 課本習題分章評量｜熊熊學資訊</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
+<meta name="description" content="APCS 準備：C++ 課本習題分章線上評量，交卷後自動對答案並提供詳解。">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--ink2:#5b6370;--line:#e0dbd1;--accent:#2563eb;--soft:#e8effd;
+  --ok:#15803d;--okbg:#e7f6ec;--bad:#c2410c;--badbg:#fdeee6;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232a;--ink:#e8e6e1;--ink2:#a3a7ae;--line:#353a44;--accent:#7aa2ff;--soft:#25335a;
+  --ok:#4ade80;--okbg:#17301f;--bad:#fb923c;--badbg:#3a2317;--code:#1a1c21}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+code,pre,.mono{font-family:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+.home{color:var(--ink2);text-decoration:none;font-size:15px}
+.home:hover{color:var(--accent)}
+header h1{margin:6px 0 0;font-size:clamp(24px,4.5vw,34px)}
+header p{margin:4px 0 0;color:var(--ink2)}
+nav.chaps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav.chaps button{font:inherit;font-size:15px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav.chaps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+nav.chaps button small{opacity:.8;margin-left:4px}
+h2{font-size:22px;margin:22px 0 4px}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;scroll-margin-top:80px}
+.q.ok{border-color:var(--ok)}
+.q.bad{border-color:var(--bad)}
+.q.miss{outline:2px dashed var(--bad);outline-offset:2px}
+.qh{display:flex;gap:10px;align-items:baseline}
+.qn{font-weight:700;min-width:2.2em;color:var(--ink2)}
+.qt{flex:1}
+.mark{font-weight:700;font-size:15px;white-space:nowrap}
+.q.ok .mark{color:var(--ok)}
+.q.bad .mark{color:var(--bad)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 4px;overflow-x:auto;font-size:15px;line-height:1.5}
+:not(pre)>code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.92em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.opts.wide{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt .L{font-weight:700;color:var(--ink2)}
+.opt.picked{border-color:var(--accent);background:var(--soft)}
+.graded .opt{cursor:default}
+.graded .opt:hover{border-color:var(--line)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+.exp{display:none;margin-top:12px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;font-size:15px;white-space:pre-line}
+.graded .exp{display:block}
+.exp b{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.btn{font:inherit;font-size:16px;padding:10px 22px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.hint{color:var(--bad);font-size:15px}
+.score{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.score.show{display:block}
+.score .big{font-size:40px;font-weight:800;line-height:1.1}
+.score .big small{font-size:18px;color:var(--ink2);font-weight:400}
+.score p{margin:6px 0 0;color:var(--ink2)}
+.score .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.score .jump a{font-size:14px;text-decoration:none;padding:2px 10px;border-radius:999px;border:1px solid var(--bad);color:var(--bad)}
+.toggle{font-size:15px;color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer}
+.onlywrong .q.ok{display:none}
+h3.sec{font-size:19px;margin:34px 0 4px}
+details{margin-top:10px}
+details summary{cursor:pointer;color:var(--accent);font-size:15px}
+details.locked summary{color:var(--ink2);cursor:not-allowed}
+.note{font-size:14px;color:var(--ink2);margin-top:6px}
+footer{margin-top:40px;color:var(--ink2);font-size:13px}
+@media print{nav.chaps,.bar,.home{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../">← 熊熊學資訊</a>
+  <header>
+    <h1>📝 C++ 課本習題分章評量</h1>
+    <p>APCS 觀念題練習：選好答案後按「交卷對答案」，會立刻批改並顯示詳解。</p>
+  </header>
+  <nav class="chaps" id="chaps"></nav>
+  <main id="main"></main>
+  <footer>題目取自課本各章「學習挑戰」，供本課程學生練習使用。最佳成績只存在這台裝置的瀏覽器裡。</footer>
+</div>
+
+<script>
+/* ================================================================
+   題庫：每章 { id, title, mc:[選擇題], apps:[應用題] }
+   選擇題：q 題目、code 程式碼(可省略)、o 四個選項、a 答案(0=A…3=D)、e 詳解
+   文字中用 `...` 包住的部分會顯示成程式碼字體
+   ================================================================ */
+const R = String.raw;
+const CH = [
+{ id:"ch2", title:"第 2 章　變數與常數", mc:[
+ {q:"程式執行時，程式中的變數值是存放在何處？", o:["記憶體","硬碟","輸出入裝置","匯流排"], a:0,
+  e:"程式執行時，變數存放在主記憶體（RAM）中，硬碟是用來長期儲存檔案的。"},
+ {q:"某一電腦有 32 條位址線，則此電腦最大的主記憶體空間為何？", o:["1GB","2GB","4GB","8GB"], a:2,
+  e:"32 條位址線可表示 2³² 個位址，每個位址 1 byte → 2³² bytes = 4 × 2³⁰ bytes = 4GB。"},
+ {q:"下列何者是正確的 C++ 變數名稱？", o:["a@gmail.com","total-no","3w","list_n0"], a:3, mono:true,
+  e:"變數名稱只能由英文字母、數字、底線 _ 組成，而且不能以數字開頭。\n(A) 有 @ 和 .　(B) 有減號 -　(C) 數字開頭　→ 只有 (D) `list_n0` 正確。"},
+ {q:"下列變數的宣告何者不正確？", o:["Char sum;","double $my_money;","char __str;","int int__;"], a:0, mono:true,
+  e:"C++ 區分大小寫，型態要寫 `char`，`Char` 不是型態，編譯會錯誤。\n補充：(B) 的 `$` 在 C++ 標準中也不屬於合法字元，只是 g++ 等編譯器額外允許；(C)(D) 都是合法名稱（`int__` 不等於關鍵字 `int`）。"},
+ {q:"程式變數的值超過值域的上下限，會發生下列何種狀況？", o:["變數的值會被自動進位","程式可以編譯，但執行結果會是錯的","變數的值會被截斷","變數的值會被轉換成不同的資料型態"], a:1, wide:true,
+  e:"這叫做「溢位（overflow）」。編譯器不會報錯，程式也能執行，但存進去的值已經不是你要的，所以結果是錯的。\n例：`int` 最大是 2147483647，再加 1 會變成 -2147483648。"},
+ {q:"程式執行時，變數發生溢位的主要原因為何？", o:["以有限數目的位元儲存變數值","編譯器版本不同","作業系統與程式不相容","變數過多，使編譯器無法處理"], a:0, wide:true,
+  e:"每種型態只用固定的位元數儲存（例如 int 用 32 位元），能表示的範圍有限，超過就會溢位。"},
+ {q:"下列何者不是正確的敘述？", o:["cin >> a >> b;","cout << a; cin >> b;","cout << a + b;","cin >> a, b"], a:3, mono:true,
+  e:"(D) 少了分號；而且要連續輸入兩個變數應寫成 `cin >> a >> b;`，用逗號並不會把值讀進 b。"},
+ {q:"若使用 4 bytes 來儲存一個有正負號整數變數，此變數的值域為何？", o:["-2³¹-1 ~ 2³¹","-2³²-1 ~ 2³¹","-2³¹ ~ 2³¹-1","-2³¹ ~ 2³²-1"], a:2,
+  e:"4 bytes = 32 位元，有號整數用 1 個位元表示正負，範圍是 -2³¹ ~ 2³¹-1（-2147483648 ~ 2147483647）。\n正數比負數少一個，因為 0 佔掉了一個位置。"},
+ {q:"下列何者屬於字元資料？", o:["'a'","\"a\"","'aa'","\"aa\""], a:0, mono:true,
+  e:"字元用單引號，且只能有一個字元，例如 `'a'`。雙引號的 `\"a\"` 是字串；`'aa'` 有兩個字元，不是合法的字元。"},
+ {q:"char a = 97 和下列敘述何者相同？", o:["int a = 97","char a = 'a'","char a = \"a\"","int a = \"a\""], a:1, mono:true,
+  e:"字元在電腦中是用 ASCII 碼儲存，'a' 的 ASCII 碼是 97，所以 `char a = 97` 就等於 `char a = 'a'`。\n(A) 雖然數值一樣，但型態是 int 不是 char。"},
+ {q:"要將大寫英文字母 ch 轉換成小寫字母，可使用敘述 ch = ch____，空格內應填入", o:["-32","-16","+16","+32"], a:3, mono:true,
+  e:"'A' 的 ASCII 碼是 65，'a' 是 97，差 32。大寫 → 小寫要 +32；小寫 → 大寫要 -32。"},
+ {q:R`cout << "\"\"Thank you!\"\""; 會輸出下列何種結果？`, o:["\\Thank you!\\","\"\\Thank you!\\\"","\"\"Thank you!\"\"","\\\\Thank you!\\\\"], a:2, mono:true,
+  e:R`跳脫字元 \" 會輸出一個雙引號。字串裡有 \"\" 在前、\"\" 在後，所以輸出 ""Thank you!""。`},
+ {q:"下列 C++ 敘述會輸出何種結果？", code:"cout << fixed << setprecision(3) << 3.14159", o:["3.14","3.141","3.1415","3.142"], a:3, mono:true,
+  e:"`fixed` 搭配 `setprecision(3)` 表示小數點後保留 3 位，並四捨五入：3.14159 → 3.142。"},
+ {q:"下列敘述何者不正確？", o:["const int a = 10;",R`const char NewLine = '\n';`,"const int a; a = 10;","const float b = 3.1 + 6.2;"], a:2, mono:true,
+  e:"常數（const）必須在宣告時就給初始值，之後不能再修改。(C) 先宣告再指定，會編譯錯誤。"},
+ {q:"定義 2 個常數如下，若 area = L * W;，則 area 的值為", code:"#define W  5\n#define L  W + 2", o:["35","15","27","25"], a:1,
+  e:"`#define` 只是「文字替換」，不會自動加括號！\nL * W → W + 2 * W → 5 + 2 * 5 = 15（先乘後加）。\n若要得到 35，應寫成 `#define L (W + 2)`。"},
+]},
+{ id:"ch3", title:"第 3 章　運算式與運算子", mc:[
+ {q:"若 a = 2, b = 3, c = 4, d = 5（皆為 int），則 b / a + c / b + d / b 之值為何？", o:["3","4","5","6"], a:0,
+  e:"整數相除只留整數部分（無條件捨去小數）：\n3/2 = 1，4/3 = 1，5/3 = 1 → 1 + 1 + 1 = 3。"},
+ {q:"執行下列敘述後，p 值為何？", code:"int i = 1, j = 2, k = 4, p;\np = i + 2 * j - i / k;", o:["6","4","5","2"], a:2,
+  e:"先乘除後加減：2 * j = 4，i / k = 1 / 4 = 0（整數除法）。\np = 1 + 4 - 0 = 5。"},
+ {q:"若 n = 583，執行下列敘述後，下列何者不正確？", code:"a = n % 10; n /= 10; b = n % 10; c = n / 10;", o:["a = 3","b = 8","c = 5","n = 5"], a:3, mono:true,
+  e:"a = 583 % 10 = 3 → n = 583 / 10 = 58 → b = 58 % 10 = 8 → c = 58 / 10 = 5。\n最後 n = 58，不是 5，所以 (D) 不正確。\n技巧：% 10 取個位數，/ 10 去掉個位數。"},
+ {q:"若 x = 3，執行運算式 y = ++x 後，x, y 之值為", o:["4, 4","3, 3","4, 3","3, 4"], a:0,
+  e:"`++x` 是「前置遞增」：先把 x 加 1 變成 4，再把 4 指定給 y。所以 x = 4, y = 4。\n若是 `y = x++`（後置），則 y = 3、x = 4。"},
+ {q:"下列哪一個敘述無法將變數 x 的值加 1？", o:["x = x + 1;","x =+ 1;","x++;","++x;"], a:1, mono:true,
+  e:"`x =+ 1;` 其實是 `x = +1;`，也就是把 x 設成 1，不是加 1。正確寫法是 `x += 1;`。"},
+ {q:"72 & 23 =", o:["0","1","64","23"], a:0, mono:true,
+  e:"& 是位元 AND，兩個位元都是 1 才得 1。\n72 = 1001000₂\n23 = 0010111₂\n────────────\n&  = 0000000₂ = 0"},
+ {q:"22 | 23 =", o:["22","23","45","1"], a:1, mono:true,
+  e:"| 是位元 OR，任一位元是 1 就得 1。\n22 = 10110₂\n23 = 10111₂\n────────\n|  = 10111₂ = 23"},
+ {q:"使用位元運算子，a = b * 128 可以寫成 a = ？", o:["b << 6","b << 7","b >> 6","b >> 7"], a:1, mono:true,
+  e:"左移 1 位 = 乘以 2，左移 k 位 = 乘以 2ᵏ。128 = 2⁷，所以 b * 128 = b << 7。"},
+ {q:"下列那一個運算式可作為奇偶數的判斷？", o:["n & 1","n | 1","n << 1","n >> 1"], a:0, mono:true,
+  e:"二進位最右邊的位元決定奇偶：奇數最低位是 1，偶數是 0。\n`n & 1` 只留下最低位：結果 1 是奇數、0 是偶數。"},
+ {q:"a = sizeof(char), b = sizeof(int), c = sizeof(double), d = sizeof(bool)，何者最大？", o:["a","b","c","d"], a:2,
+  e:"常見大小：char 1、bool 1、int 4、double 8 bytes，所以 c 最大。"},
+ {q:"執行下列敘述後，y 值為何？", code:"int a = 2, y; float b = 0.6; y = a + b;", o:["2","2.6","語法錯誤","編譯錯誤"], a:0,
+  e:"a + b = 2.6，但 y 是 int，指定時小數部分會被直接捨去 → y = 2。這不是錯誤，只是「隱式型態轉換」。"},
+], apps:[
+ {q:"使用三元運算子表示敘述「若 a > b 則 min = b，否則 min = a」。",
+  ans:"min = (a > b) ? b : a;"},
+ {q:"寫出三種將 a, b 兩數交換的敘述。",
+  ans:"// 方法一：使用暫存變數（最常用）\nint temp = a;  a = b;  b = temp;\n\n// 方法二：加減法（不需額外變數，但可能溢位）\na = a + b;  b = a - b;  a = a - b;\n\n// 方法三：XOR 位元運算\na = a ^ b;  b = a ^ b;  a = a ^ b;\n\n// 補充：C++ 內建函式\nswap(a, b);"},
+ {q:"百貨公司周年慶推出消費每滿 1000 元，就折抵 100 元。寫一程式，輸入消費金額後，能輸出應付金額。",
+  ans:"#include <iostream>\nusing namespace std;\n\nint main() {\n    int money;\n    cin >> money;\n    int pay = money - (money / 1000) * 100;  // 整數除法算出「滿幾個 1000」\n    cout << pay << endl;\n    return 0;\n}"},
+ {q:"小明到商店購物，花了 n 元 (<= 1000)，他拿出一張千元紙鈔，請寫一程式，能輸出最多要找回幾張 500, 100 元紙鈔，幾個 50, 10, 5, 1 元銅板。",
+  ans:"#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int change = 1000 - n;\n    cout << \"500元：\" << change / 500 << endl;  change %= 500;\n    cout << \"100元：\" << change / 100 << endl;  change %= 100;\n    cout << \"50元：\"  << change / 50  << endl;  change %= 50;\n    cout << \"10元：\"  << change / 10  << endl;  change %= 10;\n    cout << \"5元：\"   << change / 5   << endl;  change %= 5;\n    cout << \"1元：\"   << change       << endl;\n    return 0;\n}",
+  note:"「/」算出可以找幾張，「%」算出剩下多少要繼續找。"},
+ {q:"輸入一梯形的上底、下底、高，輸出此梯形的面積。",
+  ans:"#include <iostream>\nusing namespace std;\n\nint main() {\n    double top, bottom, h;\n    cin >> top >> bottom >> h;\n    cout << (top + bottom) * h / 2 << endl;\n    return 0;\n}",
+  note:"用 double 避免整數除法把 .5 捨去。"},
+ {q:"寫一程式，輸入一個 6 位數後，能輸出其奇位數與偶位數和的差。例如輸入 201856，奇位數的和 6 + 8 + 0 = 14，偶位數的和 5 + 1 + 2 = 8，所以輸出 14 - 8 = 6。",
+  ans:"#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int odd = 0, even = 0;\n    odd  += n % 10;  n /= 10;   // 第 1 位（個位）\n    even += n % 10;  n /= 10;   // 第 2 位\n    odd  += n % 10;  n /= 10;   // 第 3 位\n    even += n % 10;  n /= 10;   // 第 4 位\n    odd  += n % 10;  n /= 10;   // 第 5 位\n    even += n % 10;             // 第 6 位\n    cout << odd - even << endl;\n    return 0;\n}",
+  note:"位數從右邊（個位）開始數。學過迴圈後可以改寫得更短。"},
+ {q:"XOR 運算子 ^ 可以做為資料加解密運算。寫一程式，輸入任一字元與某個整數後，將此字元連續與此數 XOR 運算兩次，觀察會有何結果。",
+  ans:"#include <iostream>\nusing namespace std;\n\nint main() {\n    char c;\n    int key;\n    cin >> c >> key;\n    char enc = c ^ key;     // 加密\n    char dec = enc ^ key;   // 解密\n    cout << \"加密後：\" << enc << \"（\" << (int)enc << \"）\" << endl;\n    cout << \"解密後：\" << dec << endl;\n    return 0;\n}",
+  note:"結果：XOR 兩次後會變回原本的字元，因為 x ^ k ^ k = x。同一把 key 可以加密也可以解密。"},
+]},
+{ id:"ch4", title:"第 4 章　選擇結構", mc:[
+ {q:"下列何者不是結構化程式設計的指令？", o:["goto","if","while","for"], a:0, mono:true,
+  e:"結構化程式只用「循序、選擇（if）、重複（while、for）」三種結構。`goto` 會任意跳躍，讓程式難以閱讀，不屬於結構化設計。"},
+ {q:"若 a = 3, b = 3, c = 6，下列那一個不是正確的關係運算式？", o:["a * b >= c","a = b","b + 4 < a * c","a <= b"], a:1, mono:true,
+  e:"`=` 是「指定」，不是比較。判斷相等要用 `==`，所以 (B) 不是關係運算式。"},
+ {q:"若 !(x1 || x2) 為 true，則 x1 與 x2 的值應為何？", o:["x1 為 false，x2 為 false","x1 為 true，x2 為 true","x1 為 true，x2 為 false","x1 為 false，x2 為 true"], a:0, wide:true,
+  e:"!(x1 || x2) 為 true → (x1 || x2) 為 false → 兩個都必須是 false。"},
+ {q:"執行下列敘述，那一個 g 值會輸出 good! ？", code:"if (g >= 90) cout << \"good ! \";", o:["90","80","70","60"], a:0,
+  e:"只有 g >= 90 才會輸出，選項中只有 90 符合（90 >= 90 為真）。"},
+ {q:"若 a = 5, b = 5, c = 6，運算式 (a == b) && (b <= c) 的結果為", o:["5","6","1","0"], a:2,
+  e:"a == b 為真，b <= c 為真，真 && 真 = 真。C++ 中 true 輸出為 1。"},
+ {q:"若 a = 5, b = 4，執行下列敘述後，d 值為何？", code:"a > b ? d = a : d = b;", o:["5","4","1","0"], a:0,
+  e:"a > b（5 > 4）為真，所以執行 d = a，d = 5。"},
+ {q:"若 x = 5, y = 4, z = 3，執行下列敘述後，z 值為何？", code:"if (x >= y)\n    z = x - y;\nelse\n    z = y - x;", o:["5","-1","1","3"], a:2,
+  e:"x >= y（5 >= 4）為真 → z = 5 - 4 = 1。"},
+ {q:"要判斷 a 是否為奇數，下列敘述空格內應填入何者？", code:"_______? cout << \"奇數\" : cout << \"偶數\";", o:["a / 2","a % 2","a++",R`a \ 2`], a:1, mono:true,
+  e:"a % 2 是 a 除以 2 的餘數：奇數餘 1（當作 true）、偶數餘 0（當作 false）。"},
+ {q:"有關下列敘述執行的結果，何者正確？", code:"if (t >= 'A' && t <= 'Z')\n    cout << \"1 \" << endl;\nelse\n    cout << \"2 \" << endl;", o:["t = 'a' 時，輸出 1","t = '0' 時，輸出 1","t = 'X' 時，輸出 2","t = 'Z' 時，輸出 1"], a:3, wide:true, mono:true,
+  e:"條件是判斷 t 是否為大寫字母。\n(A) 'a' 是小寫 → 輸出 2　(B) '0' 是數字 → 輸出 2\n(C) 'X' 是大寫 → 輸出 1　(D) 'Z' 是大寫（<= 'Z' 包含 Z）→ 輸出 1 ✔"},
+ {q:"下列敘述執行的結果為何？", code:"if (60 <= 12 * 5)\n    cout << \"A\";\ncout << \"B\";", o:["AB","BA","A","B"], a:0,
+  e:"12 * 5 = 60，60 <= 60 為真，輸出 A。\n注意 `cout << \"B\";` 沒有縮排在 if 裡（if 沒有大括號只管下一行），所以一定會執行 → AB。"},
+ {q:"下列敘述執行的結果為何？", code:"if (8 < 5)\n    cout << \" * \";\nelse if (1 == 8)\n    cout << \"& \";\nelse\n    cout << \"$ \";", o:["*","&","$","&$"], a:2,
+  e:"8 < 5 為假，1 == 8 為假，兩個條件都不成立，執行最後的 else → 輸出 $。"},
+]},
+{ id:"ch5", title:"第 5 章　重複結構", mc:[
+ {q:"下列程式碼的輸出為何？", code:"for (i = 0; i <= 8; i++){\n    cout << i;\n    i++;\n}", o:["0 2 4 6 8","0 1 2 3 4 5 6 7 8","0 1 3 5 7","0 1 3 5 7"], a:0,
+  e:"每圈 i 會增加兩次（迴圈內的 i++ 和 for 的 i++）：\n印 0 → i=2 → 印 2 → i=4 → 印 4 → i=6 → 印 6 → i=8 → 印 8 → i=10 結束。\n（課本 (C)(D) 選項相同，應為排版問題。）"},
+ {q:"若 a = 5，下列程式碼的輸出為何？", code:"for (i = 0; i < 20; i++){\n    i = i + a;\n    cout << i;\n}", o:["5 10 15 20","5 11 17 23","6 12 18 24","6 11 17 22"], a:1,
+  e:"i=0 → i=5 印 5 → i++ 變 6\ni=6 → i=11 印 11 → 12\ni=12 → i=17 印 17 → 18\ni=18 → i=23 印 23 → 24，24 < 20 不成立，結束。"},
+ {q:"若 s = 0，執行下列程式碼後，s 的值為？", code:"for (j = 1; j <= 100; j += 2)\n    s += j;", o:["5050","2500","5025","5000"], a:1,
+  e:"j = 1, 3, 5, …, 99，是 1 到 99 的奇數和，共 50 個。\n前 n 個奇數和 = n² → 50² = 2500。"},
+ {q:"若 t = 0，執行下列程式碼後，t 的值為？", code:"for (i = 1; i <= 10; i++)\n    for (j = i; j <= 10; j++)\n        t++;", o:["100","55","20","50"], a:1,
+  e:"內圈 j 從 i 跑到 10，共 (11 - i) 次。\ni=1 跑 10 次、i=2 跑 9 次 … i=10 跑 1 次 → 10 + 9 + … + 1 = 55。"},
+ {q:"若 n 為正整數，a = 0，執行下列程式後，a 的值為？", code:"for (i = 1; i <= n; i++)\n    for (j = i; j <= n; j++)\n        for (k = 1; k <= n; k++)\n            a++;", o:["n(n+1)/2","n³/2","n(n-1)/2","n²(n+1)/2"], a:3,
+  e:"外兩層和上一題一樣，共跑 n + (n-1) + … + 1 = n(n+1)/2 次。\n最內層每次跑 n 次 → 總共 n × n(n+1)/2 = n²(n+1)/2。"},
+ {q:"若 p = 2，執行下列程式後，p 的值為？", code:"while (p < 2000)\n    p = 2 * p;", o:["1023","1024","2047","2048"], a:3,
+  e:"p 變化：2 → 4 → 8 → … → 1024 → 2048。\n1024 < 2000 還會再乘一次，變成 2048 才停止。"},
+ {q:"若 i = 2, x = 3, N = 65536，執行下列程式後，輸出結果為？", code:"while (i <= N) {\n    i = i * i * i;\n    x++;\n}\ncout << i << \" \" << x;", o:["2417851639229258349412352 7","68921 43","65537 65539","134217728 6"], a:3, wide:true,
+  e:"i = 2 → 8（x=4）→ 512（x=5）→ 512³ = 134217728（x=6）\n134217728 > 65536，離開迴圈 → 輸出 134217728 6。"},
+ {q:"若 z = 20, j = 0, y = 8，執行下列程式碼後，z 的值為？", code:"while ( j < y ) {\n    z--;\n    j++;\n}", o:["20","8","13","12"], a:3,
+  e:"j 從 0 到 7 共跑 8 次，z 減 8 次：20 - 8 = 12。"},
+ {q:"若 sum = 0，下列程式碼若輸入 2 3 5 0 -1 6 2 -1，sum 值為？", code:"cin >> num;\nwhile (num != -1) {\n    sum = sum + num;\n    cin >> num;\n}", o:["9","10","16","18"], a:1,
+  e:"讀到 -1 就停止，所以只加 2 + 3 + 5 + 0 = 10，後面的 6 2 -1 都不會被讀進來。"},
+ {q:"若 a = 0, c = 0, x = 15, y = 9，執行下列程式碼後，c 的值為？", code:"do {\n    a = a + y;\n    c++;\n} while (c != x);", o:["15","9","24","6"], a:0,
+  e:"c 每圈加 1，直到 c == x（15）才停止，所以 c = 15。"},
+ {q:"若 n = 1，執行下列程式碼後，n 的值為？", code:"while (n != 6)\n    n += 2;", o:["1","6","9","無窮迴圈"], a:3,
+  e:"n = 1, 3, 5, 7, 9, … 永遠是奇數，不可能等於 6，迴圈永遠不會結束。"},
+ {q:"若 num = 11，執行下列程式碼後，輸出結果為？", code:"while (num >= 0) {\n    if (num % 5 == 0) break;\n    num = num - 2;\n    cout << num << \" \";\n}", o:["9 7 5 3","9 7 5","11 9 7 5","11 9 7 5 3"], a:1,
+  e:"11 → 減 2 印 9 → 減 2 印 7 → 減 2 印 5 → 回到判斷：5 % 5 == 0，break。\n輸出 9 7 5（先減再印，所以不會印 11）。"},
+ {q:"若 n = 22，下列敘述會印出多少個數字？", code:"while (n != 1){\n    if ((n % 2) == 1)\n        n = 3 * n + 1;\n    else\n        n = n / 2;\n    cout << n;\n}", o:["16","22","21","15"], a:3,
+  e:"這是有名的「3n+1 問題」：\n22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1\n22 本身不印，後面共 15 個數字。"},
+ {q:"若 x = 0, n = 5，執行下列程式碼後，x 的值為？", code:"for (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j++) {\n        if ((i + j) == 2)\n            x = x + 2;\n        if ((i + j) == 3)\n            x = x + 3;\n        if ((i + j) == 4)\n            x = x + 4;\n    }", o:["12","24","16","20"], a:3,
+  e:"i + j = 2：(1,1)，1 組 → +2\ni + j = 3：(1,2)(2,1)，2 組 → +6\ni + j = 4：(1,3)(2,2)(3,1)，3 組 → +12\nx = 2 + 6 + 12 = 20"},
+ {q:"使用輾轉相除法，求 i, j 的最大公因數。空格處的敘述應為？", code:"while (i % j){\n    _____________\n    _____________\n    _____________\n}", o:["k = i % j;  i = j;  j = k;","i = j;  j = k;  k = i % j;","i = j;  j = i % k;  k = i;","k = i;  i = j;  j = i % k;"], a:0, wide:true, mono:true,
+  e:"輾轉相除：先算餘數 k = i % j，再讓 i ← j、j ← k，一直做到整除為止，最後 j 就是最大公因數。\n例：i=12, j=8 → k=4, i=8, j=4 → 8 % 4 == 0 停止，GCD = 4。"},
+]},
+{ id:"ch6", title:"第 6 章　陣列", mc:[
+ {q:"陣列 a[5][2] 共有幾個元素？", o:["10","12","15","18"], a:0,
+  e:"二維陣列元素個數 = 列數 × 行數 = 5 × 2 = 10。"},
+ {q:"宣告 int a[6] 時，此陣列會用多少 bytes 的記憶體空間？", o:["28","6","24","14"], a:2,
+  e:"每個 int 佔 4 bytes，6 個元素 → 6 × 4 = 24 bytes。"},
+ {q:"函數中執行 int a[100] = { 0 }; 後，a[100] 為何？", o:["100","1","0","無法預期"], a:3,
+  e:"a[100] 的合法索引是 0 ~ 99，a[100] 已經超出陣列範圍（越界），讀到的是別的記憶體，值無法預期。\n這是 APCS 很常考的陷阱！"},
+ {q:"執行下列敘述後，b 值為？", code:"int a[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0}, b, i = 0;\nb = a[i + 2] + a[a[i]];", o:["3","5","7","11"], a:1,
+  e:"a[i + 2] = a[2] = 3\na[a[i]] = a[a[0]] = a[1] = 2\nb = 3 + 2 = 5"},
+ {q:"有 10 筆資料，使用循序搜尋法搜尋，最壞情形下，要比較幾次？", o:["0","5","10","11"], a:2,
+  e:"循序搜尋從頭一筆一筆比，最壞情況是要找的資料在最後一筆（或不存在），要比較 10 次。"},
+ {q:"執行下列程式片段後，a[3] 的值為何？", code:"a[0] = 5;\nfor (i = 1; i < 6; i++) {\n    a[i] = i * i + 5;\n    if (i > 2) a[i] = a[i] - a[i - 1];\n}", o:["6","5","1","0"], a:1,
+  e:"a[1] = 1 + 5 = 6\na[2] = 4 + 5 = 9\na[3] = 9 + 5 = 14，i > 2 → a[3] = 14 - a[2] = 14 - 9 = 5"},
+ {q:"陣列 a[5][4] 中，a[0][3] 後面是那一個元素？", o:["a[0][4]","a[1][3]","a[1][4]","a[1][0]"], a:3, mono:true,
+  e:"C++ 二維陣列以「列」為主依序存放，每列有 4 個元素（索引 0~3）。\na[0][3] 是第 0 列最後一個，下一個就是第 1 列第一個 a[1][0]。"},
+ {q:"若 int a[3][4]={{1, 2, 3}, {5, 6}, {9, 0}}，則 a[1][1] =", o:["6","5","1","0"], a:0,
+  e:"第 1 列（從 0 開始數）是 {5, 6, 0, 0}，a[1][1] = 6。沒給值的元素會補 0。"},
+ {q:"若陣列 arr[10]，sum = 0，執行下列程式碼後，sum 的值為？", code:"for (i = 0; i < 10; i++)\n    arr[i] = i;\nfor (i = 1; i < 9; i++)\n    sum = sum - arr[i - 1] + arr[i] + arr[i + 1];", o:["44","52","54","63"], a:1,
+  e:"arr[i] = i，所以每圈加上 -(i-1) + i + (i+1) = i + 2。\ni = 1 ~ 8：(1+2) + (2+2) + … + (8+2) = 36 + 16 = 52。\n（課本第二個迴圈印成 `1 < 9`，應為 `i < 9`，否則會是無窮迴圈。）"},
+ {q:"陣列 a[10] = {1, 3, 9, 2, 5, 8, 4, 9, 6, 7}，若 index = 0，執行下列程式碼後，index 的值為？", code:"for (i = 1; i <= 9; i++)\n    if (a[i] >= a[index])\n        index = i;", o:["1","2","7","9"], a:2,
+  e:"這段程式在找最大值的位置。最大值 9 出現在 a[2] 和 a[7]。\n因為用的是 >=（等於也會更新），所以記錄的是「最後一個」最大值 → index = 7。\n若改成 >，答案就會是 2。"},
+ {q:"若 a[0] = 0，執行下列程式碼後，a[50] - a[30] 的值為？", code:"for (i = 1; i <= 100; i++)\n    b[i] = i;\nfor (i = 1; i <= 100; i++)\n    a[i] = b[i] + a[i-1];", o:["1275","20","1000","810"], a:3,
+  e:"a[i] = 1 + 2 + … + i = i(i+1)/2（累加和）。\na[50] = 1275，a[30] = 465 → 1275 - 465 = 810。\n也可以想成 31 + 32 + … + 50 = 810。"},
+ {q:"要將陣列元素 a[0] 移到 a[n - 1]，下列程式碼空白處該填入？", code:"for (i = 0; i <= ___; i++) {\n    temp = a[i];  a[i] = a[i + 1];  a[i + 1] = temp;\n}", o:["n + 1","n","n - 1","n - 2"], a:3,
+  e:"每次把 a[i] 和 a[i+1] 交換，a[0] 會一路往後移。\n最後一次要交換 a[n-2] 和 a[n-1]，所以 i 最大到 n - 2。\n若到 n - 1，會存取到 a[n]，超出範圍。"},
+ {q:"陣列 a[9] = {1, 3, 5, 7, 9, 8, 6, 4, 2}，n = 9，執行下列程式碼後，輸出結果為何？", code:"for (i = 0; i < n; i++){\n    temp = a[i];  a[i] = a[n - i - 1];  a[n - i - 1] = temp;\n}\nfor (i = 0; i <= n / 2; i++)\n    cout << a[i] << \" \" << a[n - i - 1];", o:["2 4 6 8 9 7 5 3 1 9","1 3 5 7 9 2 4 6 8 9","1 2 3 4 5 6 7 8 9 9","2 4 6 8 5 1 3 7 9 9"], a:2, wide:true,
+  e:"陷阱：第一個迴圈跑了 i < n（整個陣列），每一對被交換了「兩次」，所以陣列又變回原樣！\n第二個迴圈 i = 0 ~ 4，每次印 a[i] 和 a[n-i-1]：\n1 2 │ 3 4 │ 5 6 │ 7 8 │ 9 9\n若只要反轉，第一個迴圈應寫 i < n / 2。"},
+ {q:"若 A[5], B[5] 為整數陣列，c = 0，執行下列程式碼後，c 的值為？", code:"for (i = 1; i <= 4; i++){\n    A[i] = 2 + i * 4;\n    B[i] = i * 5;\n}\nfor (i = 1; i <= 4; i++){\n    if (B[i] > A[i])\n        c = c + (B[i] % A[i]);\n    else\n        c = 1;\n}", o:["1","4","3","33"], a:1,
+  e:"A = 6, 10, 14, 18；B = 5, 10, 15, 20\ni=1：5 > 6 否 → c = 1\ni=2：10 > 10 否 → c = 1\ni=3：15 > 14 → c = 1 + 15 % 14 = 2\ni=4：20 > 18 → c = 2 + 20 % 18 = 4"},
+ {q:"執行下列程式碼後，以下何者敘述不一定正確？", code:"int a[n] = { ...... };\nint p = q = a[0], i;\nfor (i = 1; i < n; i++) {\n    if (a[i] > p)\n        p = a[i];\n    if (a[i] < q)\n        q = a[i];\n}", o:["p 是陣列 a 資料中的最大值","q 是陣列 a 資料中的最小值","q < p","a[0] <= p"], a:2, wide:true,
+  e:"p 是最大值、q 是最小值，所以 q <= p 一定成立。\n但如果陣列所有元素都相同，q 會等於 p，此時 q < p 不成立 → (C) 不一定正確。"},
+]},
+{ id:"ch7", title:"第 7 章　字串", mc:[
+ {q:"下列何者不是正確的字元或字串常數？", o:["\"\"","\"hello\"","'aa'","'m'"], a:2, mono:true,
+  e:"單引號只能放「一個」字元，'aa' 有兩個字元，不正確。\n(A) \"\" 是空字串，是合法的。"},
+ {q:"若宣告 char str[3];，下列何者不是正確的字串表示？", o:["str = \"c++\"","str = \"c\"","str = \"\"","str = \"/0\""], a:0, mono:true,
+  e:R`字串結尾要多放一個結束字元 '\0'。"c++" 需要 3 + 1 = 4 個位置，但 str 只有 3 格，放不下。
+(D) "/0" 是斜線和 0 兩個字元（不是 \0），加上結尾共 3 格，剛好放得下。`},
+ {q:"字串 \"Hello\" 共占幾個 bytes ？", o:["5","6","10","12"], a:1,
+  e:R`"Hello" 有 5 個字元，再加上結尾的 '\0'，共 6 bytes。`},
+ {q:"下列那個字元是字串結束的符號？", o:["\\\\","//","\\0","/0"], a:2, mono:true,
+  e:R`C 風格字串以空字元 '\0'（ASCII 碼 0）表示結束。注意是反斜線 \，不是斜線 /。`},
+ {q:"若要一次讀取含空白的一整串文字，可使用那一個函數？", o:["cin.getline","cin.scanf","cout.getline","cin.endl"], a:0, mono:true,
+  e:"`cin >>` 遇到空白就停止；`cin.getline(str, 長度)` 可以讀整行（含空白）。\n若使用 string，則用 `getline(cin, s)`。"},
+ {q:"下列何者的 ASCII 碼為 0 ？", o:["0","'0'",R`'\0'`,R`"/0"`], a:2, mono:true,
+  e:R`'\0' 是空字元，ASCII 碼為 0。
+'0' 是數字字元，ASCII 碼是 48，兩者完全不同！`},
+ {q:"下列那一個函數能將英文字母大寫轉成小寫？", o:["toupper","todown","toup","tolower"], a:3, mono:true,
+  e:"`tolower()` 轉小寫，`toupper()` 轉大寫，都在 <cctype> 裡。"},
+ {q:"若 char str[20] = \"Hello world!\"; 則 str[12] 值為何？", o:["未宣告",R`\0`,"!",R`\n`], a:1, mono:true,
+  e:R`"Hello world!" 共 12 個字元，佔用 str[0] ~ str[11]（str[11] 是 '!'）。
+str[12] 是字串結尾的 '\0'。`},
+ {q:"執行下列程式片段的結果為何？", code:R`char word[] = "C++ program";
+word[3] = '\0';
+cout << word << endl;`, o:["C","C+","C++","C++ program"], a:2, mono:true,
+  e:R`word[0]~word[3] 是 'C' '+' '+' ' '。把 word[3] 改成 '\0' 後，字串在這裡就結束了，輸出 C++。
+（課本寫成 word[len] 和 myword，應為排版錯誤，這裡已修正。）`},
+ {q:"下列那一個函數能計算字串長度？", o:["strlen","strstr","strcat","strrev"], a:0, mono:true,
+  e:"`strlen` 算長度（不含 '\\0'）；`strstr` 找子字串；`strcat` 串接字串；`strrev` 反轉字串。"},
+ {q:"strcmp(s1, s2) 回傳一負整數，表示", o:["s1 > s2","s1 == s2","s1 < s2","s1 = s2"], a:2, mono:true,
+  e:"strcmp 依字典順序比較：s1 < s2 回傳負數，相等回傳 0，s1 > s2 回傳正數。"},
+ {q:"執行下列程式片段後，s1 的值為？", code:"string s1 = \"000\", s2 = \"1\";\ns1 = s1.insert(3, s2);", o:["0001","0010","31","0003"], a:0, mono:true,
+  e:"`insert(3, s2)` 是在索引 3 的位置插入 s2。\"000\" 的索引 3 就是最後面，所以變成 \"0001\"。"},
+], apps:[
+ {q:"若宣告 string s1, s2, s3;，請寫出下列問題對應的指令\n(1) 連接 s1 和 s2 後，指定給 s1\n(2) 計算 s3 的長度\n(3) 在字串 s1 的第 3 個位置後，插入字串 s2\n(4) 刪除 s3 字串第 3 個以後的 4 個字元\n(5) 提取字串 s1 第 2 個以後的 4 個字元",
+  ans:"(1) s1 = s1 + s2;      // 或 s1 += s2;  s1.append(s2);\n(2) s3.length()        // 或 s3.size()\n(3) s1.insert(3, s2);\n(4) s3.erase(3, 4);\n(5) s1.substr(2, 4)"},
+ {q:"迴文（palindrome）是指一個字串順讀和逆讀都是一樣的，如 ABBA 或 mapam。寫一程式，讓使用者輸入一字串後，判斷它是不是一個迴文。",
+  ans:"#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    bool ok = true;\n    int n = s.length();\n    for (int i = 0; i < n / 2; i++) {\n        if (s[i] != s[n - 1 - i]) {   // 頭尾對照\n            ok = false;\n            break;\n        }\n    }\n    if (ok) cout << \"是迴文\" << endl;\n    else    cout << \"不是迴文\" << endl;\n    return 0;\n}",
+  note:"也可以用 string r(s.rbegin(), s.rend()); 產生反轉字串，再比較 s == r。"},
+ {q:"寫一程式，能檢查某個字串刪除幾個字元後，是否會符合另一個字串。例如輸入 YZ XXYXZ，第二個字串 XXYXZ 去掉字元 X 後，會等於第一個字串 YZ。",
+  ans:"#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string a, b;          // 檢查 b 刪掉一些字元後能否變成 a\n    cin >> a >> b;\n    int i = 0;            // 指向 a 目前要配對的字元\n    for (int j = 0; j < b.length() && i < a.length(); j++) {\n        if (b[j] == a[i]) i++;   // 配對成功，換找 a 的下一個字元\n    }\n    if (i == a.length()) cout << \"Yes\" << endl;\n    else                 cout << \"No\" << endl;\n    return 0;\n}",
+  note:"這是「子序列」判斷：從左到右掃描 b，依序找到 a 的每個字元就成立。"},
+ {q:"寫一程式，可去除每行非數字的字元，並將每行所得到的一個數字相加後，輸出結果。例如輸入 m21fQZ3 和 !&10x9<，會輸出 213+109=322。",
+  ans:"#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line, expr = \"\";\n    int total = 0;\n    while (getline(cin, line)) {\n        int num = 0;\n        for (char c : line)\n            if (c >= '0' && c <= '9')\n                num = num * 10 + (c - '0');   // 字元轉數字並組成整數\n        if (expr != \"\") expr += \"+\";\n        expr += to_string(num);\n        total += num;\n    }\n    cout << expr << \"=\" << total << endl;\n    return 0;\n}",
+  note:"c - '0' 可以把數字字元轉成對應的數值，例如 '7' - '0' = 7。"},
+]},
+{ id:"ch8", title:"第 8 章　函數", mc:[
+ {q:"下列何種資料結構可實現程式的模組化？", o:["函數","陣列","字串","指標"], a:0,
+  e:"把程式切成一個個功能獨立的「函數」，就是模組化，方便重複使用與除錯。"},
+ {q:"下列那一個關鍵字表示函數沒有回傳值？", o:["NULL","void","int","type"], a:1, mono:true,
+  e:"`void` 表示函數不回傳任何值，例如 `void hello() { ... }`。"},
+ {q:"執行下列程式片段後，c 值為", code:"void add(int a, int b) {        int main() {\n    int c;                          int c = 0;\n    c = a + b;                      add(8, 6);\n}                                   return 0;\n                                }", o:["8","6","0","14"], a:2,
+  e:"add 裡的 c 和 main 裡的 c 是兩個不同的「區域變數」，互不影響。\nadd 算出的 14 只存在 add 自己的 c，main 的 c 仍然是 0。\n（課本 add 前少了回傳型態，這裡補上 void。）"},
+ {q:"下列何者會讓編譯器將函數的程式碼直接嵌入到被呼叫的函數？", o:["inline","online","template","class"], a:0, mono:true,
+  e:"`inline` 行內函數：編譯器把函數內容直接展開到呼叫的地方，省去呼叫函數的時間。"},
+ {q:"inline 函數適用於下列何種情形？", o:["複雜的控制語句","多重迴圈結構","switch 結構","較小且頻繁被呼叫的簡單函數"], a:3, wide:true,
+  e:"inline 會把程式碼複製到每個呼叫處，函數太大會讓程式變很肥，所以適合短小、常被呼叫的函數。"},
+ {q:"靜態變數是在宣告的最前面使用那一個關鍵字修飾的變數？", o:["register","static","cast","temp"], a:1, mono:true,
+  e:"`static` 靜態變數：函數結束後值仍會保留，下次呼叫時繼續使用。"},
+ {q:"下列那一種函數是指名稱相同，但參數個數或型態不同的函數？", o:["inline 函數","多載函數","範本函數","內建函數"], a:1,
+  e:"函數多載（overloading）：同名函數，靠參數的個數或型態來區分，例如 `int add(int, int)` 和 `double add(double, double)`。"},
+ {q:"有關遞迴程式的敘述，下列何者錯誤？", o:["執行效能較好","需較多記憶體空間","設計上較簡單直覺","程式效能分析較容易"], a:0, wide:true,
+  e:"遞迴每次呼叫都要把資料存進呼叫堆疊，所以需要較多記憶體，執行效率通常比迴圈差 → (A) 錯誤。\n遞迴的優點是程式寫起來簡潔、直覺。\n補充：(D) 也有爭議，遞迴的效能分析其實並不容易，本題以 (A) 為最明顯的錯誤。"},
+ {q:"呼叫下列函式 g(13)，其回傳值為何？", code:"int g(int a) {\n    if (a > 1)\n        return g(a - 2) + 3;\n    return a;\n}", o:["16","19","22","24"], a:1,
+  e:"g(13) = g(11) + 3 = g(9) + 6 = g(7) + 9 = g(5) + 12 = g(3) + 15 = g(1) + 18\ng(1)：1 > 1 不成立，回傳 1 → 1 + 18 = 19"},
+ {q:"呼叫下列函式 a(13,15)，其回傳值為何？", code:"int a(int n, int m) {\n    if (n < 10) {\n        if (m < 10)\n            return n + m;\n        else\n            return a(n, m-2) + m;\n    }\n    else\n        return a(n-1, m) + n;\n}", o:["90","103","93","60"], a:1,
+  e:"先減 n：a(13,15) = a(12,15) + 13 = a(11,15) + 12 + 13 = a(10,15) + 11 + 12 + 13\n= a(9,15) + 10 + 11 + 12 + 13 = a(9,15) + 46\n再減 m：a(9,15) = a(9,13) + 15 = a(9,11) + 13 + 15 = a(9,9) + 11 + 13 + 15\na(9,9) = 9 + 9 = 18 → a(9,15) = 18 + 39 = 57\n答案 = 57 + 46 = 103"},
+ {q:"有一函數定義如下，c(4, 2) =", code:"int c(int n, int k) {\n    if (k > n)\n        return 0;\n    else if (k == 0 || n == k)\n        return 1;\n    else\n        return c(n-1, k-1) + c(n-1, k);\n}", o:["6","8","4","12"], a:0,
+  e:"這就是組合數 C(n, k)（巴斯卡三角形）。\nc(4,2) = c(3,1) + c(3,2) = 3 + 3 = 6\n其中 c(3,1) = c(2,0) + c(2,1) = 1 + 2 = 3，c(3,2) 同理 = 3。"},
+ {q:"執行下列 F(7) 函數後，回傳值為 12，則空白處為何？", code:"int F(int a) {\n    if (_______)\n        return 1;\n    else\n        return F(a - 2) + F(a - 3);\n}", o:["a < 3","a < 2","a < 1","a < 0"], a:3, mono:true,
+  e:"試 a < 0：負數都回傳 1\nF(0) = F(-2) + F(-3) = 2　F(1) = F(-1) + F(-2) = 2\nF(2) = F(0) + F(-1) = 3　F(3) = F(1) + F(0) = 4\nF(4) = F(2) + F(1) = 5　F(5) = F(3) + F(2) = 7\nF(7) = F(5) + F(4) = 7 + 5 = 12 ✔\n（其他選項：a<3 得 5、a<2 得 7、a<1 得 9）"},
+ {q:"執行下列 G(1) 函數後，輸出結果為何？", code:"void G(int a){\n    cout << a;\n    if (a >= 3)\n        return;\n    else\n        G(a+1);\n    cout << a;\n}", o:["1 2 3","1 2 3 2 1","1 2 3 3 2 1","1 2 3 2"], a:1,
+  e:"G(1) 印 1 → 呼叫 G(2) 印 2 → 呼叫 G(3) 印 3，a >= 3 直接 return（不會印第二次）\n回到 G(2) 印 2 → 回到 G(1) 印 1\n輸出：1 2 3 2 1（遞迴呼叫「之後」的程式碼，會在返回時倒著執行）"},
+ {q:"執行下列 G(3, 7) 函數後，回傳值為何？", code:"int G(int a, int x) {\n    if (x == 0)\n        return 1;\n    else\n        return (a * G(a, x - 1));\n}", o:["128","2187","6561","1024"], a:1,
+  e:"G(a, x) = a × G(a, x-1)，G(a, 0) = 1 → 這是在算 aˣ。\nG(3, 7) = 3⁷ = 2187"},
+]},
+];
+
+/* ================================================================ */
+const L = ["A","B","C","D"];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const state = {};                       // 每章作答狀態 { picks:[], graded:bool }
+CH.forEach(c => state[c.id] = { picks: Array(c.mc.length).fill(null), graded: false });
+const best = id => { const v = localStorage.getItem("apcs-best-" + id); return v === null ? null : +v; };
+
+let cur = CH[0].id, armed = false;
+
+function renderNav() {
+  document.getElementById("chaps").innerHTML = CH.map(c => {
+    const b = best(c.id);
+    return `<button class="${c.id === cur ? "on" : ""}" data-id="${c.id}">第 ${c.id.slice(2)} 章${b !== null ? `<small>★${b}</small>` : ""}</button>`;
+  }).join("");
+}
+
+function render() {
+  const c = CH.find(x => x.id === cur), st = state[cur];
+  armed = false;
+  let h = `<h2>${esc(c.title)}</h2><p class="sub">選擇題 ${c.mc.length} 題${c.apps ? `・應用題 ${c.apps.length} 題（交卷後可看參考解答）` : ""}，交卷後換算成 100 分。</p>`;
+  h += `<div class="score" id="score"></div><div id="qs">`;
+  c.mc.forEach((q, i) => {
+    h += `<div class="q" id="q${i}"><div class="qh"><span class="qn">${i + 1}.</span><div class="qt">${fmt(q.q)}</div><span class="mark"></span></div>`;
+    if (q.code) h += `<pre>${esc(q.code)}</pre>`;
+    h += `<div class="opts${q.wide ? " wide" : ""}">` + q.o.map((o, j) =>
+      `<label class="opt" data-j="${j}"><input type="radio" name="r${i}" value="${j}"${st.picks[i] === j ? " checked" : ""}><span class="L">(${L[j]})</span><span class="${q.mono ? "mono" : ""}">${esc(o)}</span></label>`).join("") + `</div>`;
+    h += `<div class="exp"><b>答案 (${L[q.a]})</b>\n${fmt(q.e)}</div></div>`;
+  });
+  h += `</div><div class="bar"><button class="btn" id="submit">交卷對答案</button><span class="hint" id="hint"></span></div>`;
+  if (c.apps) {
+    h += `<h3 class="sec">二、應用題</h3><p class="sub">先自己在編輯器寫寫看，交卷後才能打開參考解答。</p>`;
+    c.apps.forEach((a, i) => {
+      h += `<div class="q"><div class="qh"><span class="qn">${i + 1}.</span><div class="qt" style="white-space:pre-line">${fmt(a.q)}</div></div>
+        <details class="app"><summary>看參考解答</summary><pre>${esc(a.ans)}</pre>${a.note ? `<div class="note">💡 ${fmt(a.note)}</div>` : ""}</details></div>`;
+    });
+  }
+  document.getElementById("main").innerHTML = h;
+  syncPicks();
+  if (st.graded) grade(false);
+  else lockApps(true);
+}
+
+function syncPicks() {
+  document.querySelectorAll(".q[id^=q]").forEach((el, i) =>
+    el.querySelectorAll(".opt").forEach(o => o.classList.toggle("picked", state[cur].picks[i] === +o.dataset.j)));
+}
+
+function lockApps(lock) {
+  document.querySelectorAll("details.app").forEach(d => {
+    d.classList.toggle("locked", lock);
+    d.querySelector("summary").textContent = lock ? "🔒 交卷後可看參考解答" : "看參考解答";
+    if (lock) d.open = false;
+  });
+}
+
+function grade(save) {
+  const c = CH.find(x => x.id === cur), st = state[cur];
+  st.graded = true;
+  let right = 0; const wrong = [];
+  c.mc.forEach((q, i) => {
+    const el = document.getElementById("q" + i), p = st.picks[i], ok = p === q.a;
+    if (ok) right++; else wrong.push(i);
+    el.classList.remove("miss");
+    el.classList.add(ok ? "ok" : "bad");
+    el.querySelector(".mark").textContent = ok ? "✔ 答對" : (p === null ? "✘ 未作答" : "✘ 答錯");
+    el.querySelectorAll(".opt").forEach(o => {
+      const j = +o.dataset.j;
+      o.querySelector("input").disabled = true;
+      if (j === q.a) o.classList.add("right");
+      else if (j === p) o.classList.add("wrong");
+    });
+  });
+  document.getElementById("qs").classList.add("graded");
+  const score = Math.round(right / c.mc.length * 100);
+  if (save) {
+    const b = best(cur);
+    if (b === null || score > b) localStorage.setItem("apcs-best-" + cur, score);
+    renderNav();
+  }
+  const msg = score === 100 ? "全對！太厲害了 🎉" : score >= 80 ? "很不錯！把錯的題目看懂就更穩了。" : score >= 60 ? "及格了，看看詳解，再挑戰一次！" : "別灰心，先看懂詳解，再重新作答一次。";
+  const sc = document.getElementById("score");
+  sc.className = "score show";
+  sc.innerHTML = `<div class="big">${score} <small>分（答對 ${right} / ${c.mc.length} 題）</small></div><p>${msg}</p>
+    ${wrong.length ? `<div class="jump">${wrong.map(i => `<a href="#q${i}">第 ${i + 1} 題</a>`).join("")}</div>` : ""}
+    <div class="bar" style="margin:14px 0 0">
+      ${wrong.length ? `<label class="toggle"><input type="checkbox" id="onlywrong"> 只看錯的題目</label>` : ""}
+      <button class="btn ghost" id="retry">重新作答</button>
+    </div>`;
+  const sb = document.getElementById("submit");
+  sb.textContent = "重新作答"; sb.id = "retry2";
+  document.getElementById("hint").textContent = "";
+  lockApps(false);
+  if (save) sc.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("chaps").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cur = b.dataset.id; history.replaceState(null, "", "#" + cur);
+  renderNav(); render(); window.scrollTo({ top: 0 });
+});
+
+document.getElementById("main").addEventListener("change", e => {
+  if (e.target.id === "onlywrong") { document.getElementById("qs").classList.toggle("onlywrong", e.target.checked); return; }
+  if (e.target.type !== "radio") return;
+  const i = +e.target.name.slice(1);
+  state[cur].picks[i] = +e.target.value;
+  document.getElementById("q" + i).classList.remove("miss");
+  syncPicks();
+  armed = false; document.getElementById("hint").textContent = "";
+  document.getElementById("submit").textContent = "交卷對答案";
+});
+
+document.getElementById("main").addEventListener("click", e => {
+  if (e.target.closest("details.locked summary")) { e.preventDefault(); return; }
+  if (e.target.id === "retry" || e.target.id === "retry2") {
+    const c = CH.find(x => x.id === cur);
+    state[cur] = { picks: Array(c.mc.length).fill(null), graded: false };
+    render(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+  }
+  if (e.target.id !== "submit") return;
+  const miss = state[cur].picks.map((p, i) => p === null ? i : -1).filter(i => i >= 0);
+  if (miss.length && !armed) {
+    armed = true;
+    miss.forEach(i => document.getElementById("q" + i).classList.add("miss"));
+    document.getElementById("hint").textContent = `還有 ${miss.length} 題沒作答（虛線框），再按一次就直接交卷。`;
+    e.target.textContent = "確定交卷";
+    document.getElementById("q" + miss[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  grade(true);
+});
+
+const fromHash = location.hash.slice(1);
+if (CH.some(c => c.id === fromHash)) cur = fromHash;
+renderNav(); render();
+</script>
+</body>
+</html>

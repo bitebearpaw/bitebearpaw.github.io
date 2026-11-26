@@ -8,6 +8,8 @@
 
 ```
 index.html          首頁（工具清單）
+apcs/
+  index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
 fib/
   index.html        費式數列：函數呼叫與記憶體（遞迴動畫）
 memory/
