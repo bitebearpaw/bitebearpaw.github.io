@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch ↔ Python 對照卡</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    color: #1f2328; margin: 0; padding: 16px; background: #fff; font-size: 12px; line-height: 1.3;
+  }
+  .page { max-width: 190mm; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #3776ab; padding-bottom: 4px; margin-bottom: 8px; }
+  h1 { font-size: 22px; margin: 0; }
+  h1 .py { color: #3776ab; }
+  header .who { font-size: 12px; color: #555; }
+  h2 { font-size: 13.5px; margin: 7px 0 3px; padding: 2px 8px; background: #eef4fa; border-left: 5px solid #3776ab; }
+  h2 small { font-weight: normal; color: #555; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { border: 1px solid #d0d7de; padding: 2px 6px; vertical-align: middle; }
+  th { background: #f6f8fa; font-size: 12px; text-align: left; }
+  td:first-child { width: 36%; }
+  td:nth-child(2) { width: 38%; }
+  td:nth-child(3) { color: #444; font-size: 11.5px; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; background: #f6f8fa; padding: 0 3px; border-radius: 3px; white-space: pre; }
+  .b { display: inline-block; color: #fff; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: bold; white-space: nowrap; }
+  .looks { background: #9966ff; } .sense { background: #4c97d6; } .var { background: #ff8c1a; }
+  .op { background: #3fa63f; } .ctl { background: #e69500; }
+  .none { color: #888; font-style: italic; }
+  .slot { background: #fff; color: #333; border-radius: 8px; padding: 0 5px; font-weight: normal; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; border: 2px solid #d1242f; border-radius: 8px; padding: 6px 10px; margin-top: 10px; }
+  .traps h2 { grid-column: 1 / -1; background: none; border: none; color: #d1242f; margin: 0; padding: 0; }
+  .traps div { font-size: 12px; }
+  .ok { color: #1a7f37; font-weight: bold; } .ng { color: #d1242f; font-weight: bold; }
+  @media print { body { padding: 0; } h2, .traps { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Scratch ↔ <span class="py">Python</span> 對照卡</h1>
+  <span class="who">班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿</span>
+</header>
+
+<h2>① 輸出、輸入 <small>第 1 節</small></h2>
+<table>
+<tr><th>Scratch 積木</th><th>Python 程式碼</th><th>說明</th></tr>
+<tr><td><span class="b looks">說出 <span class="slot">Hello!</span></span></td><td><code>print('Hello!')</code></td><td>文字要用引號包起來</td></tr>
+<tr><td><span class="b op">字串組合 <span class="slot">你好</span> <span class="slot">名字</span></span></td><td><code>print('你好', name)</code><br><code>'你好' + name</code></td><td>逗號會自動空一格，<code>+</code> 不會</td></tr>
+<tr><td><span class="b sense">詢問 <span class="slot">你叫什麼？</span> 並等待</span></td><td><code>name = input('你叫什麼？')</code></td><td>答案要自己放進變數</td></tr>
+<tr><td><span class="b sense">詢問的答案</span></td><td><code>name</code></td><td>變數名稱自己取</td></tr>
+</table>
+
+<h2>② 變數與運算 <small>第 2 節</small></h2>
+<table>
+<tr><td><span class="b var">變數 <span class="slot">score</span> 設為 <span class="slot">0</span></span></td><td><code>score = 0</code></td><td><code>=</code> 是「放進去」，不是「等於」</td></tr>
+<tr><td><span class="b var">變數 <span class="slot">score</span> 改變 <span class="slot">1</span></span></td><td><code>score += 1</code></td><td>等同 <code>score = score + 1</code></td></tr>
+<tr><td><span class="b op">( ) + ( )</span> <span class="b op">−</span> <span class="b op">×</span> <span class="b op">÷</span></td><td><code>+　-　*　/</code></td><td>乘是 <code>*</code>，除是 <code>/</code></td></tr>
+<tr><td><span class="b op">( ) 除以 ( ) 的餘數</span></td><td><code>%</code></td><td><code>17 % 5</code> → <code>2</code></td></tr>
+<tr><td><span class="none">（Scratch 沒有）</span></td><td><code>//</code>　<code>**</code></td><td>整數商 <code>17 // 5</code> → <code>3</code>；次方 <code>2 ** 3</code> → <code>8</code></td></tr>
+<tr><td><span class="none">（Scratch 自動處理）</span></td><td><code>int( )</code>　<code>float( )</code>　<code>str( )</code></td><td>轉成整數、小數、文字</td></tr>
+</table>
+
+<h2>③ 判斷 <small>第 3 節</small></h2>
+<table>
+<tr><td><span class="b op">( ) = ( )</span></td><td><code>==</code></td><td>比較要用<b>兩個</b>等號</td></tr>
+<tr><td><span class="b op">( ) &gt; ( )</span> <span class="b op">( ) &lt; ( )</span></td><td><code>&gt;　&lt;　&gt;=　&lt;=　!=</code></td><td><code>!=</code> 是「不等於」</td></tr>
+<tr><td><span class="b op">且</span> <span class="b op">或</span> <span class="b op">不成立</span></td><td><code>and　or　not</code></td><td><code>(a &gt; 0) and (a &lt; 10)</code></td></tr>
+<tr><td><span class="b ctl">如果 &lt; &gt; 那麼</span></td><td><code>if 條件:</code><br><code>    要做的事</code></td><td>冒號＋縮排 4 格，就像積木的「嘴巴」</td></tr>
+<tr><td><span class="b ctl">如果 &lt; &gt; 那麼 … 否則</span></td><td><code>if 條件:</code><br><code>    …</code><br><code>else:</code><br><code>    …</code></td><td><code>else</code> 後面不接條件</td></tr>
+<tr><td><span class="b ctl">如果 … 否則 如果 …</span>（積木套積木）</td><td><code>if …:</code> → <code>elif …:</code> → <code>else:</code></td><td>由上往下比對，只執行第一個成立的區塊</td></tr>
+<tr><td><span class="b op">隨機取數 <span class="slot">1</span> 到 <span class="slot">10</span></span></td><td><code>import random</code><br><code>random.randint(1, 10)</code></td><td>開頭先 import（打開工具箱）</td></tr>
+</table>
+
+<h2>④ 重複 <small>第 4 節</small></h2>
+<table>
+<tr><td><span class="b ctl">重複 <span class="slot">10</span> 次</span></td><td><code>for i in range(10):</code></td><td><code>i</code> 依序是 0, 1, …, 9</td></tr>
+<tr><td><span class="none">（Scratch 要自己做計數變數）</span></td><td><code>for i in range(1, 6):</code></td><td><code>i</code> 依序是 1～5（不含 6）</td></tr>
+<tr><td><span class="b ctl">重複直到 &lt;猜對&gt;</span></td><td><code>while 還沒猜對:</code></td><td>⚠️ 條件<b>相反</b>：while 是「成立就繼續」</td></tr>
+<tr><td><span class="b ctl">重複無限次</span></td><td><code>while True:</code></td><td>停不下來時按 Colab 的停止鈕</td></tr>
+<tr><td><span class="b ctl">等待 <span class="slot">1</span> 秒</span></td><td><code>import time</code><br><code>time.sleep(1)</code></td><td>倒數計時、製造懸疑感</td></tr>
+</table>
+
+<div class="traps">
+  <h2>⚠️ 從積木到文字：新手 6 大陷阱</h2>
+  <div>1. 文字要加引號：<span class="ok">print('嗨')</span>　<span class="ng">print(嗨)</span></div>
+  <div>2. 大小寫有差：<span class="ok">print</span>　<span class="ng">Print</span></div>
+  <div>3. 符號一律半形：<span class="ok">( ) ' , :</span>　<span class="ng">（ ）＇ ，：</span></div>
+  <div>4. <code>if / for / while</code> 後面要有 <b>:</b>，下一行縮排 4 格</div>
+  <div>5. <code>=</code> 是放進去，<code>==</code> 才是比較</div>
+  <div>6. <code>input()</code> 拿到的都是文字，要計算先 <code>int()</code></div>
+</div>
+</div>
+</body>
+</html>

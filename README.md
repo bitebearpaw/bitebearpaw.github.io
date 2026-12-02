@@ -8,6 +8,9 @@
 
 ```
 index.html          首頁（工具清單）
+python1/
+  lesson1.ipynb     Python 第 1 節 Colab 筆記本（從積木到文字、Bug 獵人）
+  card.html         Scratch ↔ Python 對照卡（A4 列印）
 apcs/
   index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
 fib/
