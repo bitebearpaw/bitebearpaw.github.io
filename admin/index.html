@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>後台｜熊熊學資訊</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐻</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--ink2:#5b6370;--line:#e0dbd1;--accent:#2563eb;--soft:#e8effd;--ok:#1a7f37;--okbg:#dafbe1;--warn:#9a6700;--warnbg:#fff4d4;--bad:#cf222e;--badbg:#ffebe9}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--card:#20232a;--ink:#e8e6e1;--ink2:#a3a7ae;--line:#353a44;--accent:#7aa2ff;--soft:#25335a;--ok:#4ac26b;--okbg:#1b3a26;--warn:#d4a72c;--warnbg:#3a3020;--bad:#ff7b72;--badbg:#45201f}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;line-height:1.55;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--bad)}
+button.ghost{border-color:transparent;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=password],input[type=search],input[type=url],textarea{width:100%;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+textarea{resize:vertical;min-height:72px}
+
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:22px;margin:0;flex:1}
+.top h1 small{font-size:14px;color:var(--ink2);font-weight:normal;margin-left:6px}
+.who{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px}
+.who img{width:26px;height:26px;border-radius:50%}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.login{max-width:560px;margin:30px auto}
+.login h2{margin:0 0 6px;font-size:20px}
+.login p{color:var(--ink2);margin:6px 0 14px}
+.login ol{padding-left:20px;margin:8px 0 16px;color:var(--ink2)}
+.login ol li{margin:3px 0}
+.login label.chk{display:flex;align-items:center;gap:6px;margin:10px 0 14px;color:var(--ink2);font-size:14px}
+.err{color:var(--bad);background:var(--badbg);border-radius:8px;padding:8px 12px;margin-top:12px}
+.err:empty{display:none}
+
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bar input[type=search]{flex:1;min-width:180px}
+.pending{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:999px;padding:3px 12px}
+.pending[hidden]{display:none}
+
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:auto 40px 1fr auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.row.off .main,.row.off .icon{opacity:.45}
+.row.changed{border-left:4px solid var(--warn)}
+.order{display:flex;flex-direction:column;gap:2px}
+.order button{padding:0 7px;font-size:12px;line-height:18px}
+.icon{font-size:26px;text-align:center}
+.main{min-width:0}
+.main .t{font-weight:bold;font-size:16px}
+.main .m{color:var(--ink2);font-size:13px;margin-top:2px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{display:inline-block;font-size:12px;background:var(--soft);border-radius:999px;padding:0 9px}
+.badge{font-size:12px;border-radius:999px;padding:0 8px;font-weight:bold}
+.badge.new{background:var(--okbg);color:var(--ok)}
+.badge.mod{background:var(--warnbg);color:var(--warn)}
+.acts{display:flex;gap:6px}
+
+/* 公告開關 */
+.sw{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);cursor:pointer;user-select:none;white-space:nowrap}
+.sw input{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{left:19px}
+.sw .on{color:var(--ok);font-weight:bold}
+
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(680px,94vw);max-height:92vh}
+dialog::backdrop{background:#0006}
+dialog form{display:flex;flex-direction:column;max-height:92vh}
+dialog header{padding:16px 22px;border-bottom:1px solid var(--line);font-weight:bold;font-size:17px}
+dialog .body{padding:16px 22px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+dialog .full{grid-column:1/-1}
+dialog footer{padding:12px 22px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.f label{display:block;font-size:13px;color:var(--ink2);margin-bottom:3px;font-weight:bold}
+.f .hint{font-size:12px;color:var(--ink2);margin-top:3px}
+.req{color:var(--bad)}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
+.tags .chip{font-size:13px;padding:2px 4px 2px 10px;display:inline-flex;align-items:center;gap:2px}
+.tags .chip button{border:none;background:none;padding:0 5px;font-size:13px;line-height:1;color:var(--ink2)}
+.tags input{border:none;outline:none;flex:1;min-width:120px;padding:3px;background:transparent}
+
+.links{display:flex;flex-direction:column;gap:6px}
+.lrow{display:grid;grid-template-columns:1fr 1.6fr 1fr auto;gap:6px}
+.lhead{display:grid;grid-template-columns:1fr 1.6fr 1fr auto;gap:6px;font-size:12px;color:var(--ink2)}
+.lhead span:last-child{width:34px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}
+#toast.show{opacity:1}
+.empty{color:var(--ink2);text-align:center;padding:30px}
+@media (max-width:640px){
+  .row{grid-template-columns:auto 34px 1fr;grid-template-areas:"o i m" "s s a"}
+  .row .order{grid-area:o}.row .icon{grid-area:i}.row .main{grid-area:m}.row .sw{grid-area:s}.row .acts{grid-area:a;justify-content:flex-end}
+  dialog .body{grid-template-columns:1fr}
+  .lrow,.lhead{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>🐻 熊熊學資訊<small>後台</small></h1>
+    <a href="../" target="_blank" rel="noopener">查看網站 ↗</a>
+    <div class="who" id="who" hidden><img id="avatar" alt=""><span id="login"></span><button type="button" class="ghost" id="logout">登出</button></div>
+  </div>
+
+  <!-- 登入 -->
+  <section class="panel login" id="loginView" hidden>
+    <h2>登入後台</h2>
+    <p>網站放在 GitHub Pages，沒有自己的伺服器，所以後台用 <b>GitHub 金鑰（token）</b> 登入，修改會直接存回 GitHub。</p>
+    <details>
+      <summary>第一次使用？怎麼取得金鑰</summary>
+      <ol>
+        <li>開啟 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → 新增 Fine-grained token</a>（要先登入 GitHub）。</li>
+        <li><b>Token name</b> 隨意，例如「熊熊學資訊後台」；<b>Expiration</b> 建議選 90 天或一年。</li>
+        <li><b>Repository access</b> 選「Only select repositories」，只勾 <code>bitebearpaw.github.io</code>。</li>
+        <li><b>Permissions → Repository permissions → Contents</b> 改成「Read and write」，其他不用動。</li>
+        <li>按「Generate token」，複製 <code>github_pat_</code> 開頭的金鑰，貼到下面。</li>
+      </ol>
+    </details>
+    <form id="loginForm">
+      <div class="f" style="margin-top:12px">
+        <label for="token">GitHub 金鑰</label>
+        <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      </div>
+      <label class="chk"><input type="checkbox" id="remember" checked> 在這台電腦記住我（公用電腦請取消勾選）</label>
+      <button type="submit" class="primary" id="loginBtn">登入</button>
+      <div class="err" id="loginErr" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- 管理介面 -->
+  <section id="appView" hidden>
+    <div class="bar">
+      <button type="button" id="addBtn">＋ 新增項目</button>
+      <input type="search" id="q" placeholder="搜尋標題、單元、標籤…" aria-label="搜尋">
+      <span class="pending" id="pending" hidden></span>
+      <button type="button" id="revertBtn" disabled>復原</button>
+      <button type="button" class="primary" id="publishBtn" disabled>🚀 發布到網站</button>
+    </div>
+    <div class="err" id="appErr" role="alert"></div>
+    <div class="list" id="list"></div>
+  </section>
+</div>
+
+<!-- 編輯視窗 -->
+<dialog id="editor" aria-labelledby="edTitle">
+  <form method="dialog" id="edForm" novalidate>
+    <header id="edTitle">編輯項目</header>
+    <div class="body">
+      <div class="f full"><label class="sw" style="font-size:14px"><input type="checkbox" id="e_visible"> <span>在首頁公告這個項目</span></label></div>
+      <div class="f full"><label for="e_title">標題 <span class="req">*</span></label><input type="text" id="e_title" required></div>
+      <div class="f"><label for="e_icon">圖示（一個 emoji）</label><input type="text" id="e_icon" maxlength="8" placeholder="🧩"></div>
+      <div class="f"><label for="e_unit">單元 <span class="req">*</span></label><input type="text" id="e_unit" list="unitList" required><div class="hint">首頁依單元分組；打新的名稱就會多一組</div></div>
+      <div class="f"><label for="e_grade">年級</label><input type="text" id="e_grade" list="gradeList" placeholder="九年級"></div>
+      <div class="f full"><label for="e_desc">說明</label><textarea id="e_desc" rows="3"></textarea></div>
+      <div class="f full"><label for="e_url">「開啟」按鈕的網址 <span class="req">*</span></label><input type="text" id="e_url" required placeholder="例如 hanoi/ 或 https://…"><div class="hint">站內工具用資料夾路徑（如 <code>hanoi/</code>），其他網站用完整網址</div></div>
+      <div class="f full"><label for="tagInput">標籤</label>
+        <div class="tags" id="tagBox"><input type="text" id="tagInput" list="tagList" placeholder="輸入後按 Enter"></div>
+      </div>
+      <div class="f full"><label>其他按鈕</label>
+        <div class="lhead"><span>按鈕文字</span><span>網址</span><span>下載檔名（選填，填了就變成下載按鈕）</span><span></span></div>
+        <div class="links" id="linkBox"></div>
+        <button type="button" id="addLink" style="margin-top:6px">＋ 新增按鈕</button>
+      </div>
+      <div class="err full" id="edErr" role="alert"></div>
+    </div>
+    <footer>
+      <button type="button" id="edCancel">取消</button>
+      <button type="submit" class="primary" id="edSave" value="save">完成</button>
+    </footer>
+  </form>
+</dialog>
+
+<datalist id="unitList"></datalist>
+<datalist id="gradeList"></datalist>
+<datalist id="tagList"></datalist>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const OWNER = "bitebearpaw", REPO = "bitebearpaw.github.io", BRANCH = "main", FILE = "tools.json";
+// 只有在本機測試時才允許換 API 位址，正式網站一律連 GitHub，避免金鑰被送到別的地方
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const API = (IS_LOCAL && new URLSearchParams(location.search).get("api")) || "https://api.github.com";
+const KEY = "bb-admin-token";
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const clone = x => JSON.parse(JSON.stringify(x));
+const b64encode = str => { const b = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+let token = "", tools = [], original = [], sha = "", editing = null, editTags = [];
+
+function toast(msg, ms = 3200) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), ms); }
+
+async function gh(path, opts = {}) {
+  const r = await fetch(API + path, { cache: "no-store", ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) } });
+  let data = null; try { data = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error((data && data.message) || ("HTTP " + r.status)); e.status = r.status; throw e; }
+  return data;
+}
+
+// ---------- 登入 ----------
+function showLogin(msg = "") { $("appView").hidden = true; $("who").hidden = true; $("loginView").hidden = false; $("loginErr").textContent = msg; $("token").focus(); }
+
+async function login(t, remember) {
+  token = t.trim();
+  $("loginBtn").disabled = true; $("loginErr").textContent = "";
+  try {
+    const user = await gh("/user");
+    await load();
+    (remember ? localStorage : sessionStorage).setItem(KEY, token);
+    $("avatar").hidden = !user.avatar_url; if (user.avatar_url) $("avatar").src = user.avatar_url; $("login").textContent = user.login || "";
+    $("who").hidden = false; $("loginView").hidden = true; $("appView").hidden = false;
+    $("token").value = "";
+  } catch (e) {
+    token = "";
+    localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+    showLogin(e.status === 401 ? "金鑰無效或已過期，請重新產生一組。" :
+              e.status === 404 || e.status === 403 ? "這把金鑰沒有權限讀取 bitebearpaw.github.io，請確認 Repository access 有勾選它、Contents 權限是 Read and write。" :
+              "登入失敗：" + e.message);
+  } finally { $("loginBtn").disabled = false; }
+}
+
+$("loginForm").addEventListener("submit", e => { e.preventDefault(); login($("token").value, $("remember").checked); });
+$("logout").addEventListener("click", () => {
+  if (dirty() && !confirm("還有未發布的變更，登出後會消失。確定要登出嗎？")) return;
+  localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+  token = ""; tools = []; original = []; sha = ""; showLogin();
+});
+
+// ---------- 讀取／發布 ----------
+async function load() {
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`);
+  sha = f.sha;
+  tools = JSON.parse(b64decode(f.content));
+  original = clone(tools);
+  render();
+}
+
+const dirty = () => JSON.stringify(tools) !== JSON.stringify(original);
+
+function summary() {
+  const before = new Map(original.map(t => [t.id, t])), after = new Map(tools.map(t => [t.id, t]));
+  const parts = [];
+  tools.forEach(t => {
+    const o = before.get(t.id);
+    if (!o) return parts.push(`新增「${t.title}」`);
+    if ((o.visible !== false) !== (t.visible !== false)) parts.push(`${t.visible !== false ? "公告" : "隱藏"}「${t.title}」`);
+    const { visible: _a, ...x } = o, { visible: _b, ...y } = t;
+    if (JSON.stringify(x) !== JSON.stringify(y)) parts.push(`編輯「${t.title}」`);
+  });
+  original.forEach(o => { if (!after.has(o.id)) parts.push(`刪除「${o.title}」`); });
+  const common = id => before.has(id) && after.has(id);
+  if (original.map(t => t.id).filter(common).join() !== tools.map(t => t.id).filter(common).join()) parts.push("調整順序");
+  return parts;
+}
+
+async function publish() {
+  const parts = summary();
+  if (!parts.length) return;
+  $("publishBtn").disabled = true; $("appErr").textContent = "";
+  const message = "後台：" + (parts.length > 4 ? parts.slice(0, 4).join("、") + ` 等 ${parts.length} 項` : parts.join("、"));
+  try {
+    const r = await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}`, {
+      method: "PUT",
+      body: JSON.stringify({ message, branch: BRANCH, sha, content: b64encode(JSON.stringify(tools, null, 2) + "\n") }),
+    });
+    sha = r.content.sha; original = clone(tools); render();
+    toast("✅ 已發布！網站約 1 分鐘後更新。");
+  } catch (e) {
+    $("appErr").textContent =
+      e.status === 409 || e.status === 422 ? "GitHub 上的清單在你載入之後被改過了（可能是在別台電腦，或有人直接修改了 repo）。為了避免蓋掉別人的修改，這次沒有發布。請記下你的修改，按「復原」再重新整理頁面，然後重做一次。" :
+      e.status === 401 ? "金鑰已失效，請登出後重新登入。" :
+      e.status === 403 || e.status === 404 ? "這把金鑰沒有寫入權限。請到 GitHub 把金鑰的 Contents 權限改成 Read and write。" :
+      "發布失敗：" + e.message;
+    render();
+  }
+}
+$("publishBtn").addEventListener("click", publish);
+$("revertBtn").addEventListener("click", () => { if (confirm("放棄所有還沒發布的變更？")) { tools = clone(original); $("appErr").textContent = ""; render(); } });
+window.addEventListener("beforeunload", e => { if (token && dirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- 清單 ----------
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const before = new Map(original.map(t => [t.id, JSON.stringify(t)]));
+  const list = $("list"); list.replaceChildren();
+  const shown = tools.map((t, i) => [t, i]).filter(([t]) => !q || [t.title, t.unit, t.grade, t.desc, ...(t.tags || [])].join(" ").toLowerCase().includes(q));
+  if (!shown.length) list.append(el("p", { className: "empty", textContent: tools.length ? "找不到符合的項目。" : "目前沒有任何項目。" }));
+  shown.forEach(([t, i]) => {
+    const on = t.visible !== false;
+    const isNew = !before.has(t.id), isMod = !isNew && before.get(t.id) !== JSON.stringify(t);
+    const up = el("button", { type: "button", textContent: "▲", title: "往上移", disabled: !!q || i === 0, onclick: () => move(i, -1) });
+    const down = el("button", { type: "button", textContent: "▼", title: "往下移", disabled: !!q || i === tools.length - 1, onclick: () => move(i, 1) });
+    up.setAttribute("aria-label", `把「${t.title}」往上移`); down.setAttribute("aria-label", `把「${t.title}」往下移`);
+    const meta = el("div", { className: "m" });
+    if (isNew) meta.append(el("span", { className: "badge new", textContent: "新" }));
+    if (isMod) meta.append(el("span", { className: "badge mod", textContent: "已修改" }));
+    meta.append([t.unit, t.grade].filter(Boolean).join(" · "));
+    (t.tags || []).forEach(g => meta.append(el("span", { className: "chip", textContent: g })));
+    const cb = el("input", { type: "checkbox", checked: on, onchange: () => { t.visible = cb.checked; render(); } });
+    cb.setAttribute("aria-label", `在首頁公告「${t.title}」`);
+    const sw = el("label", { className: "sw" }, cb, el("span", { className: on ? "on" : "", textContent: on ? "公告中" : "已隱藏" }));
+    const row = el("div", { className: "row" + (on ? "" : " off") + (isNew || isMod ? " changed" : "") },
+      el("div", { className: "order" }, up, down),
+      el("div", { className: "icon", textContent: t.icon || "🧩" }),
+      el("div", { className: "main" }, el("div", { className: "t", textContent: t.title }), meta),
+      sw,
+      el("div", { className: "acts" },
+        el("button", { type: "button", textContent: "編輯", onclick: () => openEditor(t) }),
+        el("button", { type: "button", className: "danger", textContent: "刪除", onclick: () => remove(i) })));
+    list.append(row);
+  });
+  const parts = dirty() ? summary() : [];
+  $("pending").hidden = !parts.length;
+  $("pending").textContent = `${parts.length} 項變更尚未發布`;
+  $("pending").title = parts.join("\n");
+  $("publishBtn").disabled = !parts.length; $("revertBtn").disabled = !parts.length;
+  fillLists();
+}
+$("q").addEventListener("input", render);
+
+function move(i, d) { const j = i + d; if (j < 0 || j >= tools.length) return; [tools[i], tools[j]] = [tools[j], tools[i]]; render(); }
+function remove(i) { if (confirm(`確定要刪除「${tools[i].title}」？\n（如果只是暫時不想顯示，用「公告」開關隱藏就好。）\n發布之前都還可以按「復原」。`)) { tools.splice(i, 1); render(); } }
+
+function fillLists() {
+  const opts = (id, vals) => $(id).replaceChildren(...[...new Set(vals.filter(Boolean))].map(v => el("option", { value: v })));
+  opts("unitList", tools.map(t => t.unit)); opts("gradeList", tools.map(t => t.grade)); opts("tagList", tools.flatMap(t => t.tags || []));
+}
+
+// ---------- 編輯視窗 ----------
+function openEditor(t) {
+  editing = t;
+  $("edTitle").textContent = t ? `編輯：${t.title}` : "新增項目";
+  const v = t || { visible: true, title: "", icon: "", unit: "", grade: "", desc: "", url: "", tags: [], links: [] };
+  $("e_visible").checked = v.visible !== false;
+  for (const k of ["title", "icon", "unit", "grade", "desc", "url"]) $("e_" + k).value = v[k] || "";
+  editTags = [...(v.tags || [])]; drawTags();
+  $("linkBox").replaceChildren(); (v.links || []).forEach(addLinkRow);
+  $("edErr").textContent = "";
+  $("editor").showModal(); $("e_title").focus();
+}
+$("addBtn").addEventListener("click", () => openEditor(null));
+$("edCancel").addEventListener("click", () => $("editor").close());
+
+function drawTags() {
+  const box = $("tagBox"), input = $("tagInput");
+  box.querySelectorAll(".chip").forEach(c => c.remove());
+  editTags.forEach((g, i) => {
+    const x = el("button", { type: "button", textContent: "×", onclick: () => { editTags.splice(i, 1); drawTags(); input.focus(); } });
+    x.setAttribute("aria-label", `移除標籤 ${g}`);
+    box.insertBefore(el("span", { className: "chip" }, g, x), input);
+  });
+}
+function addTag() { const v = $("tagInput").value.replace(/[,，]/g, " ").trim(); if (v && !editTags.includes(v)) editTags.push(v); $("tagInput").value = ""; drawTags(); }
+$("tagInput").addEventListener("keydown", e => {
+  if (e.isComposing) return;   // 中文輸入法選字中，不要攔 Enter
+  if (e.key === "Enter" || e.key === "," || e.key === "，") { e.preventDefault(); addTag(); }
+  else if (e.key === "Backspace" && !e.target.value && editTags.length) { editTags.pop(); drawTags(); }
+});
+$("tagInput").addEventListener("change", () => { if ($("tagInput").value.trim()) addTag(); });
+
+function addLinkRow(l = {}) {
+  const inp = (v, ph, label) => { const i = el("input", { type: "text", value: v || "", placeholder: ph }); i.setAttribute("aria-label", label); return i; };
+  const row = el("div", { className: "lrow" },
+    inp(l.label, "例如：教學投影片", "按鈕文字"), inp(l.href, "例如：hanoi/slides.html", "按鈕網址"), inp(l.download, "（選填）", "下載檔名"),
+    el("button", { type: "button", className: "danger", textContent: "✕", title: "移除這個按鈕", onclick: () => row.remove() }));
+  $("linkBox").append(row);
+}
+$("addLink").addEventListener("click", () => addLinkRow());
+
+$("edForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("tagInput").value.trim()) addTag();
+  const val = k => $("e_" + k).value.trim();
+  if (!val("title") || !val("unit") || !val("url")) { $("edErr").textContent = "標題、單元、網址都要填。"; return; }
+  if (/^\s*javascript:/i.test(val("url"))) { $("edErr").textContent = "網址格式不正確。"; return; }
+  const links = [...$("linkBox").children].map(r => { const [a, b, c] = r.querySelectorAll("input"); const l = { label: a.value.trim(), href: b.value.trim() }; if (c.value.trim()) l.download = c.value.trim(); return l; }).filter(l => l.label || l.href);
+  if (links.some(l => !l.label || !l.href)) { $("edErr").textContent = "每個按鈕都要有文字和網址（不要的按鈕請按 ✕ 移除）。"; return; }
+  const data = { visible: $("e_visible").checked, title: val("title"), icon: val("icon"), unit: val("unit"), grade: val("grade"), desc: val("desc"), url: val("url"), links, tags: [...editTags] };
+  if (editing) {
+    Object.assign(editing, data);
+  } else {
+    tools.unshift({ id: "t" + Date.now().toString(36), ...data });
+  }
+  $("editor").close(); render();
+  toast(editing ? "已修改，記得按「發布到網站」" : "已新增在最上面，記得按「發布到網站」");
+});
+
+// ---------- 啟動 ----------
+const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
+if (saved) login(saved, !!localStorage.getItem(KEY)); else showLogin();
+</script>
+</body>
+</html>

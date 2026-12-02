@@ -1,0 +1,249 @@
+[
+  {
+    "id": "python1",
+    "visible": true,
+    "title": "Python 第 1 節：從積木到文字",
+    "icon": "🐍",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "Colab 闖關筆記本：print、input、變數，9 隻 Bug 獵人除錯挑戰，最後完成「瘋狂造句」小遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python1/lesson1.ipynb",
+    "links": [
+      {
+        "label": "Scratch ↔ Python 對照卡",
+        "href": "python1/card.html?lesson=1"
+      },
+      {
+        "label": "下載筆記本",
+        "href": "python1/lesson1.ipynb",
+        "download": "第1節_從積木到文字.ipynb"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Colab",
+      "除錯",
+      "Scratch 銜接"
+    ]
+  },
+  {
+    "id": "python2",
+    "visible": true,
+    "title": "Python 第 2 節：人生計算機",
+    "icon": "🧮",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "Colab 闖關筆記本：資料型態與轉換、算術運算子（// % **），Bug 獵人第 2 彈抓邏輯錯誤，最後算出你活了幾秒、心跳幾下。開啟後請先「在雲端硬碟中儲存副本」。",
+    "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python2/lesson2.ipynb",
+    "links": [
+      {
+        "label": "Scratch ↔ Python 對照卡",
+        "href": "python1/card.html?lesson=2"
+      },
+      {
+        "label": "下載筆記本",
+        "href": "python2/lesson2.ipynb",
+        "download": "第2節_人生計算機.ipynb"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Colab",
+      "型態轉換",
+      "運算子"
+    ]
+  },
+  {
+    "id": "python3",
+    "visible": true,
+    "title": "Python 第 3 節：購票機與猜拳大戰",
+    "icon": "✊",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "Colab 闖關筆記本：比較與邏輯運算子、if／elif／else、random 隨機數，做出自動購票機，Bug 獵人第 3 彈，最後寫出和電腦猜拳的遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python3/lesson3.ipynb",
+    "links": [
+      {
+        "label": "Scratch ↔ Python 對照卡",
+        "href": "python1/card.html?lesson=3"
+      },
+      {
+        "label": "下載筆記本",
+        "href": "python3/lesson3.ipynb",
+        "download": "第3節_購票機與猜拳.ipynb"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Colab",
+      "選擇結構",
+      "random"
+    ]
+  },
+  {
+    "id": "python4",
+    "visible": true,
+    "title": "Python 第 4 節：猜數字大挑戰",
+    "icon": "🎯",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "Colab 闖關筆記本：for 與 range、while 迴圈、無限迴圈與停止鈕，疊疊樂畫圖，Bug 獵人第 4 彈，最後完成有計分與評價的猜數字遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python4/lesson4.ipynb",
+    "links": [
+      {
+        "label": "Scratch ↔ Python 對照卡",
+        "href": "python1/card.html?lesson=4"
+      },
+      {
+        "label": "下載筆記本",
+        "href": "python4/lesson4.ipynb",
+        "download": "第4節_猜數字大挑戰.ipynb"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Colab",
+      "重複結構",
+      "while"
+    ]
+  },
+  {
+    "id": "apcs",
+    "visible": true,
+    "title": "C++ 課本習題分章評量（APCS）",
+    "icon": "📝",
+    "unit": "程式設計",
+    "grade": "八年級",
+    "desc": "第 2～8 章課本選擇題線上作答，交卷後自動對答案、顯示詳解；應用題附參考程式碼。",
+    "url": "apcs/",
+    "tags": [
+      "APCS",
+      "C++",
+      "評量",
+      "觀念題"
+    ],
+    "links": []
+  },
+  {
+    "id": "fib",
+    "visible": true,
+    "title": "費式數列：函數呼叫與記憶體",
+    "icon": "📦",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "一步步看 fib(n) 執行時程式碼、呼叫堆疊（Call Stack）與呼叫樹的變化，理解區域變數與重複計算（C++）。",
+    "url": "fib/",
+    "links": [
+      {
+        "label": "下載網頁",
+        "href": "fib/index.html",
+        "download": "費式數列遞迴動畫.html"
+      }
+    ],
+    "tags": [
+      "遞迴",
+      "呼叫堆疊",
+      "C++"
+    ]
+  },
+  {
+    "id": "hanoi",
+    "visible": true,
+    "title": "河內塔 Tower of Hanoi",
+    "icon": "🔁",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "動手玩河內塔、看遞迴動畫與呼叫堆疊（C++），體會 2ⁿ−1 的指數成長。",
+    "url": "hanoi/",
+    "links": [
+      {
+        "label": "教學投影片",
+        "href": "hanoi/slides.html"
+      },
+      {
+        "label": "下載網頁",
+        "href": "hanoi/index.html",
+        "download": "河內塔互動網頁.html"
+      },
+      {
+        "label": "下載投影片",
+        "href": "hanoi/slides.html",
+        "download": "河內塔教學投影片.html"
+      }
+    ],
+    "tags": [
+      "遞迴",
+      "演算法",
+      "C++"
+    ]
+  },
+  {
+    "id": "cs",
+    "visible": true,
+    "title": "電腦五大單元",
+    "icon": "🖥️",
+    "unit": "電腦組成",
+    "grade": "九年級",
+    "desc": "互動動畫認識電腦的五大單元：輸入、輸出、記憶、算術邏輯、控制。",
+    "url": "https://bitebearpaw.github.io/cs/",
+    "tags": [
+      "硬體",
+      "計算機組織"
+    ],
+    "links": []
+  },
+  {
+    "id": "memory",
+    "visible": true,
+    "title": "記憶體尋寶：記憶體階層",
+    "icon": "🗄️",
+    "unit": "電腦組成",
+    "grade": "九年級",
+    "desc": "點一筆資料，看 CPU 從暫存器、快取、RAM 到輔助記憶體一層層找，比較等待時間，體驗關機後哪些資料會消失。",
+    "url": "memory/",
+    "links": [
+      {
+        "label": "下載網頁",
+        "href": "memory/index.html",
+        "download": "記憶體尋寶.html"
+      }
+    ],
+    "tags": [
+      "記憶單元",
+      "記憶體階層",
+      "快取"
+    ]
+  },
+  {
+    "id": "image-widget",
+    "visible": true,
+    "title": "影像數位化體驗實驗室",
+    "icon": "🖼️",
+    "unit": "數位化",
+    "grade": "九年級",
+    "desc": "解析度、色彩深度與檔案大小的關係，動手體驗影像如何變成數字。",
+    "url": "https://bitebearpaw.github.io/image-widget/",
+    "tags": [
+      "影像",
+      "像素",
+      "數位化"
+    ],
+    "links": []
+  },
+  {
+    "id": "sound-widget",
+    "visible": true,
+    "title": "聲音數位化實驗室",
+    "icon": "🔊",
+    "unit": "數位化",
+    "desc": "取樣頻率與取樣位元數如何影響音質與檔案大小。",
+    "url": "https://bitebearpaw.github.io/sound-widget/",
+    "tags": [
+      "聲音",
+      "取樣",
+      "數位化"
+    ],
+    "links": [],
+    "grade": ""
+  }
+]
