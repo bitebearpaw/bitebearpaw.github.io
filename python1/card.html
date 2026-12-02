@@ -34,17 +34,44 @@
   .traps h2 { grid-column: 1 / -1; background: none; border: none; color: #d1242f; margin: 0; padding: 0; }
   .traps div { font-size: 12px; }
   .ok { color: #1a7f37; font-weight: bold; } .ng { color: #d1242f; font-weight: bold; }
-  @media print { body { padding: 0; } h2, .traps { break-inside: avoid; } }
+  /* 依節次突顯：網址加 ?lesson=1～4 */
+  .sec { border: 2px solid transparent; border-radius: 6px; padding: 0 3px 3px; margin: 0 -5px; transition: opacity .2s; }
+  .sec h2 .tag { display: none; float: right; font-size: 11.5px; font-weight: bold; color: #fff; background: #d1242f; border-radius: 10px; padding: 0 8px; margin-top: 1px; }
+  body.focus .sec { opacity: .42; }
+  body.focus .sec.now { opacity: 1; border-color: #3776ab; background: #f3f8fd; box-shadow: 0 0 0 3px #3776ab33; }
+  body.focus .sec.now h2 { background: #3776ab; color: #fff; border-left-color: #1f4f7a; }
+  body.focus .sec.now h2 small { color: #dbe9f6; }
+  body.focus .sec.now h2 .tag { display: inline-block; }
+  body.focus .traps div { opacity: .42; }
+  body.focus .traps div.now { opacity: 1; font-weight: bold; }
+  .lesson-chip { display: none; font-size: 13px; color: #fff; background: #3776ab; border-radius: 12px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+  body.focus .lesson-chip { display: inline-block; }
+  .switch { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 8px; font-size: 12.5px; }
+  .switch button { font: inherit; border: 1px solid #3776ab; background: #fff; color: #3776ab; border-radius: 14px; padding: 3px 12px; cursor: pointer; }
+  .switch button.on { background: #3776ab; color: #fff; }
+  .switch button:focus-visible { outline: 2px solid #d1242f; outline-offset: 2px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media print { body { padding: 0; } h2, .traps, .sec { break-inside: avoid; } .switch { display: none; } }
 </style>
 </head>
 <body>
 <div class="page">
 <header>
-  <h1>Scratch ↔ <span class="py">Python</span> 對照卡</h1>
+  <h1>Scratch ↔ <span class="py">Python</span> 對照卡<span class="lesson-chip" id="chip"></span></h1>
   <span class="who">班級＿＿＿　座號＿＿＿　姓名＿＿＿＿＿＿</span>
 </header>
 
-<h2>① 輸出、輸入 <small>第 1 節</small></h2>
+<nav class="switch" aria-label="選擇節次">
+  <span>突顯：</span>
+  <button type="button" data-l="">全部</button>
+  <button type="button" data-l="1">第 1 節</button>
+  <button type="button" data-l="2">第 2 節</button>
+  <button type="button" data-l="3">第 3 節</button>
+  <button type="button" data-l="4">第 4 節</button>
+</nav>
+
+<section class="sec" data-lesson="1">
+<h2>① 輸出、輸入 <small>第 1 節</small><span class="tag">📍 本節重點</span></h2>
 <table>
 <tr><th>Scratch 積木</th><th>Python 程式碼</th><th>說明</th></tr>
 <tr><td><span class="b looks">說出 <span class="slot">Hello!</span></span></td><td><code>print('Hello!')</code></td><td>文字要用引號包起來</td></tr>
@@ -52,8 +79,10 @@
 <tr><td><span class="b sense">詢問 <span class="slot">你叫什麼？</span> 並等待</span></td><td><code>name = input('你叫什麼？')</code></td><td>答案要自己放進變數</td></tr>
 <tr><td><span class="b sense">詢問的答案</span></td><td><code>name</code></td><td>變數名稱自己取</td></tr>
 </table>
+</section>
 
-<h2>② 變數與運算 <small>第 2 節</small></h2>
+<section class="sec" data-lesson="2">
+<h2>② 變數與運算 <small>第 2 節</small><span class="tag">📍 本節重點</span></h2>
 <table>
 <tr><td><span class="b var">變數 <span class="slot">score</span> 設為 <span class="slot">0</span></span></td><td><code>score = 0</code></td><td><code>=</code> 是「放進去」，不是「等於」</td></tr>
 <tr><td><span class="b var">變數 <span class="slot">score</span> 改變 <span class="slot">1</span></span></td><td><code>score += 1</code></td><td>等同 <code>score = score + 1</code></td></tr>
@@ -62,8 +91,10 @@
 <tr><td><span class="none">（Scratch 沒有）</span></td><td><code>//</code>　<code>**</code></td><td>整數商 <code>17 // 5</code> → <code>3</code>；次方 <code>2 ** 3</code> → <code>8</code></td></tr>
 <tr><td><span class="none">（Scratch 自動處理）</span></td><td><code>int( )</code>　<code>float( )</code>　<code>str( )</code></td><td>轉成整數、小數、文字</td></tr>
 </table>
+</section>
 
-<h2>③ 判斷 <small>第 3 節</small></h2>
+<section class="sec" data-lesson="3">
+<h2>③ 判斷 <small>第 3 節</small><span class="tag">📍 本節重點</span></h2>
 <table>
 <tr><td><span class="b op">( ) = ( )</span></td><td><code>==</code></td><td>比較要用<b>兩個</b>等號</td></tr>
 <tr><td><span class="b op">( ) &gt; ( )</span> <span class="b op">( ) &lt; ( )</span></td><td><code>&gt;　&lt;　&gt;=　&lt;=　!=</code></td><td><code>!=</code> 是「不等於」</td></tr>
@@ -73,25 +104,49 @@
 <tr><td><span class="b ctl">如果 … 否則 如果 …</span>（積木套積木）</td><td><code>if …:</code> → <code>elif …:</code> → <code>else:</code></td><td>由上往下比對，只執行第一個成立的區塊</td></tr>
 <tr><td><span class="b op">隨機取數 <span class="slot">1</span> 到 <span class="slot">10</span></span></td><td><code>import random</code><br><code>random.randint(1, 10)</code></td><td>開頭先 import（打開工具箱）</td></tr>
 </table>
+</section>
 
-<h2>④ 重複 <small>第 4 節</small></h2>
+<section class="sec" data-lesson="4">
+<h2>④ 重複 <small>第 4 節</small><span class="tag">📍 本節重點</span></h2>
 <table>
 <tr><td><span class="b ctl">重複 <span class="slot">10</span> 次</span></td><td><code>for i in range(10):</code></td><td><code>i</code> 依序是 0, 1, …, 9</td></tr>
 <tr><td><span class="none">（Scratch 要自己做計數變數）</span></td><td><code>for i in range(1, 6):</code></td><td><code>i</code> 依序是 1～5（不含 6）</td></tr>
+<tr><td><span class="none">（Scratch 要自己做倒數變數）</span></td><td><code>for i in range(5, 0, -1):</code></td><td>5, 4, 3, 2, 1，第三個數字是「每次改變多少」</td></tr>
 <tr><td><span class="b ctl">重複直到 &lt;猜對&gt;</span></td><td><code>while 還沒猜對:</code></td><td>⚠️ 條件<b>相反</b>：while 是「成立就繼續」</td></tr>
 <tr><td><span class="b ctl">重複無限次</span></td><td><code>while True:</code></td><td>停不下來時按 Colab 的停止鈕</td></tr>
+<tr><td><span class="none">（Scratch 沒有）</span></td><td><code>'■' * 3</code></td><td>文字乘以數字＝重複文字 → <code>■■■</code></td></tr>
 <tr><td><span class="b ctl">等待 <span class="slot">1</span> 秒</span></td><td><code>import time</code><br><code>time.sleep(1)</code></td><td>倒數計時、製造懸疑感</td></tr>
 </table>
+</section>
 
 <div class="traps">
   <h2>⚠️ 從積木到文字：新手 6 大陷阱</h2>
-  <div>1. 文字要加引號：<span class="ok">print('嗨')</span>　<span class="ng">print(嗨)</span></div>
-  <div>2. 大小寫有差：<span class="ok">print</span>　<span class="ng">Print</span></div>
-  <div>3. 符號一律半形：<span class="ok">( ) ' , :</span>　<span class="ng">（ ）＇ ，：</span></div>
-  <div>4. <code>if / for / while</code> 後面要有 <b>:</b>，下一行縮排 4 格</div>
-  <div>5. <code>=</code> 是放進去，<code>==</code> 才是比較</div>
-  <div>6. <code>input()</code> 拿到的都是文字，要計算先 <code>int()</code></div>
+  <div data-lesson="1">1. 文字要加引號：<span class="ok">print('嗨')</span>　<span class="ng">print(嗨)</span></div>
+  <div data-lesson="1">2. 大小寫有差：<span class="ok">print</span>　<span class="ng">Print</span></div>
+  <div data-lesson="1">3. 符號一律半形：<span class="ok">( ) ' , :</span>　<span class="ng">（ ）＇ ，：</span></div>
+  <div data-lesson="3 4">4. <code>if / for / while</code> 後面要有 <b>:</b>，下一行縮排 4 格</div>
+  <div data-lesson="2 3">5. <code>=</code> 是放進去，<code>==</code> 才是比較</div>
+  <div data-lesson="2">6. <code>input()</code> 拿到的都是文字，要計算先 <code>int()</code></div>
 </div>
 </div>
+<script>
+  // 網址加 ?lesson=1～4 會突顯該節的區塊與相關陷阱；沒有參數或第 5 節就全部正常顯示
+  function show(l) {
+    l = ['1', '2', '3', '4'].includes(l) ? l : '';
+    document.body.classList.toggle('focus', !!l);
+    document.querySelectorAll('.sec').forEach(e => e.classList.toggle('now', e.dataset.lesson === l));
+    document.querySelectorAll('.traps div[data-lesson]').forEach(e => e.classList.toggle('now', e.dataset.lesson.split(' ').includes(l)));
+    document.querySelectorAll('.switch button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    document.getElementById('chip').textContent = l ? '第 ' + l + ' 節' : '';
+    document.title = (l ? '第 ' + l + ' 節 ' : '') + 'Scratch ↔ Python 對照卡';
+    return l;
+  }
+  document.querySelector('.switch').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const l = show(b.dataset.l);
+    history.replaceState(null, '', l ? '?lesson=' + l : location.pathname);
+  });
+  show(new URLSearchParams(location.search).get('lesson'));
+</script>
 </body>
 </html>

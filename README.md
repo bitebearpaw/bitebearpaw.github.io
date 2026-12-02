@@ -10,11 +10,13 @@
 index.html          首頁（工具清單）
 python1/
   lesson1.ipynb     Python 第 1 節 Colab 筆記本（從積木到文字、Bug 獵人）
-  card.html         Scratch ↔ Python 對照卡（A4 列印）
+  card.html         Scratch ↔ Python 對照卡（A4 列印；加 ?lesson=1～4 突顯該節）
 python2/
   lesson2.ipynb     Python 第 2 節 Colab 筆記本（人生計算機：型態轉換、運算子）
 python3/
   lesson3.ipynb     Python 第 3 節 Colab 筆記本（購票機與猜拳：if／elif／else、random）
+python4/
+  lesson4.ipynb     Python 第 4 節 Colab 筆記本（猜數字大挑戰：for、while）
 apcs/
   index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
 fib/
