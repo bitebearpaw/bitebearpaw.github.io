@@ -28,7 +28,7 @@
   },
   {
     "id": "python2",
-    "visible": true,
+    "visible": false,
     "title": "Python 第 2 節：人生計算機",
     "icon": "🧮",
     "unit": "程式設計",
