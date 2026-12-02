@@ -161,6 +161,7 @@ dialog footer{padding:12px 22px;border-top:1px solid var(--line);display:flex;ga
       <div class="f"><label for="e_grade">年級</label><input type="text" id="e_grade" list="gradeList" placeholder="九年級"></div>
       <div class="f full"><label for="e_desc">說明</label><textarea id="e_desc" rows="3"></textarea></div>
       <div class="f full"><label for="e_url">「開啟」按鈕的網址 <span class="req">*</span></label><input type="text" id="e_url" required placeholder="例如 hanoi/ 或 https://…"><div class="hint">站內工具用資料夾路徑（如 <code>hanoi/</code>），其他網站用完整網址</div></div>
+      <div class="f full"><label for="e_openLabel">「開啟」按鈕的文字</label><input type="text" id="e_openLabel" placeholder="開啟 →"><div class="hint">沒填就顯示「開啟 →」</div></div>
       <div class="f full"><label for="tagInput">標籤</label>
         <div class="tags" id="tagBox"><input type="text" id="tagInput" list="tagList" placeholder="輸入後按 Enter"></div>
       </div>
@@ -340,9 +341,9 @@ function fillLists() {
 function openEditor(t) {
   editing = t;
   $("edTitle").textContent = t ? `編輯：${t.title}` : "新增項目";
-  const v = t || { visible: true, title: "", icon: "", unit: "", grade: "", desc: "", url: "", tags: [], links: [] };
+  const v = t || { visible: true, title: "", icon: "", unit: "", grade: "", desc: "", url: "", openLabel: "", tags: [], links: [] };
   $("e_visible").checked = v.visible !== false;
-  for (const k of ["title", "icon", "unit", "grade", "desc", "url"]) $("e_" + k).value = v[k] || "";
+  for (const k of ["title", "icon", "unit", "grade", "desc", "url", "openLabel"]) $("e_" + k).value = v[k] || "";
   editTags = [...(v.tags || [])]; drawTags();
   $("linkBox").replaceChildren(); (v.links || []).forEach(addLinkRow);
   $("edErr").textContent = "";
@@ -386,8 +387,10 @@ $("edForm").addEventListener("submit", e => {
   const links = [...$("linkBox").children].map(r => { const [a, b, c] = r.querySelectorAll("input"); const l = { label: a.value.trim(), href: b.value.trim() }; if (c.value.trim()) l.download = c.value.trim(); return l; }).filter(l => l.label || l.href);
   if (links.some(l => !l.label || !l.href)) { $("edErr").textContent = "每個按鈕都要有文字和網址（不要的按鈕請按 ✕ 移除）。"; return; }
   const data = { visible: $("e_visible").checked, title: val("title"), icon: val("icon"), unit: val("unit"), grade: val("grade"), desc: val("desc"), url: val("url"), links, tags: [...editTags] };
+  if (val("openLabel")) data.openLabel = val("openLabel");
   if (editing) {
     Object.assign(editing, data);
+    if (!data.openLabel) delete editing.openLabel;   // 沒填就不存這個欄位，避免沒改也被當成修改
   } else {
     tools.unshift({ id: "t" + Date.now().toString(36), ...data });
   }

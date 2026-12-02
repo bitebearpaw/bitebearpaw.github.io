@@ -55,6 +55,7 @@ footer{margin-top:50px;color:var(--ink2);font-size:14px}
 /* ================================================================
    工具清單放在 tools.json，用後台（admin/）編輯即可，不需要改這個檔案。
    - visible: false 的項目不會顯示在首頁
+   - openLabel：主按鈕文字（沒填就是「開啟 →」）
    - 順序 = 顯示順序
    ================================================================ */
 let TOOLS = [];
@@ -80,7 +81,7 @@ function render() {
         <p>${esc(t.desc)}</p>
         <div class="meta">${t.grade ? `<span>${esc(t.grade)}</span>` : ""}${(t.tags || []).map(g => `<span>${esc(g)}</span>`).join("")}</div>
         <div class="links">
-          <a class="primary" href="${esc(safeUrl(t.url))}">開啟 →</a>
+          <a class="primary" href="${esc(safeUrl(t.url))}">${esc(t.openLabel || "開啟 →")}</a>
           ${(t.links || []).map(l => `<a href="${esc(safeUrl(l.href))}"${l.download ? ` download="${esc(l.download)}"` : ""}>${l.download ? "⬇ " : ""}${esc(l.label)}</a>`).join("")}
         </div>
       </div>`).join("")}

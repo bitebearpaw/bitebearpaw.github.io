@@ -6,7 +6,7 @@
     "icon": "🐍",
     "unit": "程式設計",
     "grade": "九年級",
-    "desc": "Colab 闖關筆記本：print、input、變數，9 隻 Bug 獵人除錯挑戰，最後完成「瘋狂造句」小遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "desc": "📮 交作業請從 Google Classroom 開啟；這裡是預覽／自學版。Colab 闖關筆記本：print、input、變數，9 隻 Bug 獵人除錯挑戰，最後完成「瘋狂造句」小遊戲。",
     "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python1/lesson1.ipynb",
     "links": [
       {
@@ -24,7 +24,8 @@
       "Colab",
       "除錯",
       "Scratch 銜接"
-    ]
+    ],
+    "openLabel": "預覽／自學 →"
   },
   {
     "id": "python2",
@@ -33,7 +34,7 @@
     "icon": "🧮",
     "unit": "程式設計",
     "grade": "九年級",
-    "desc": "Colab 闖關筆記本：資料型態與轉換、算術運算子（// % **），Bug 獵人第 2 彈抓邏輯錯誤，最後算出你活了幾秒、心跳幾下。開啟後請先「在雲端硬碟中儲存副本」。",
+    "desc": "📮 交作業請從 Google Classroom 開啟；這裡是預覽／自學版。Colab 闖關筆記本：資料型態與轉換、算術運算子（// % **），Bug 獵人第 2 彈抓邏輯錯誤，最後算出你活了幾秒、心跳幾下。",
     "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python2/lesson2.ipynb",
     "links": [
       {
@@ -51,7 +52,8 @@
       "Colab",
       "型態轉換",
       "運算子"
-    ]
+    ],
+    "openLabel": "預覽／自學 →"
   },
   {
     "id": "python3",
@@ -60,7 +62,7 @@
     "icon": "✊",
     "unit": "程式設計",
     "grade": "九年級",
-    "desc": "Colab 闖關筆記本：比較與邏輯運算子、if／elif／else、random 隨機數，做出自動購票機，Bug 獵人第 3 彈，最後寫出和電腦猜拳的遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "desc": "📮 交作業請從 Google Classroom 開啟；這裡是預覽／自學版。Colab 闖關筆記本：比較與邏輯運算子、if／elif／else、random 隨機數，做出自動購票機，Bug 獵人第 3 彈，最後寫出和電腦猜拳的遊戲。",
     "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python3/lesson3.ipynb",
     "links": [
       {
@@ -78,7 +80,8 @@
       "Colab",
       "選擇結構",
       "random"
-    ]
+    ],
+    "openLabel": "預覽／自學 →"
   },
   {
     "id": "python4",
@@ -87,7 +90,7 @@
     "icon": "🎯",
     "unit": "程式設計",
     "grade": "九年級",
-    "desc": "Colab 闖關筆記本：for 與 range、while 迴圈、無限迴圈與停止鈕，疊疊樂畫圖，Bug 獵人第 4 彈，最後完成有計分與評價的猜數字遊戲。開啟後請先「在雲端硬碟中儲存副本」。",
+    "desc": "📮 交作業請從 Google Classroom 開啟；這裡是預覽／自學版。Colab 闖關筆記本：for 與 range、while 迴圈、無限迴圈與停止鈕，疊疊樂畫圖，Bug 獵人第 4 彈，最後完成有計分與評價的猜數字遊戲。",
     "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python4/lesson4.ipynb",
     "links": [
       {
@@ -105,7 +108,8 @@
       "Colab",
       "重複結構",
       "while"
-    ]
+    ],
+    "openLabel": "預覽／自學 →"
   },
   {
     "id": "python5",
@@ -114,7 +118,7 @@
     "icon": "🎪",
     "unit": "程式設計",
     "grade": "九年級",
-    "desc": "Colab 專題筆記本：四選一（猜數字升級、猜拳三戰兩勝、數學快問快答、文字冒險），從可以玩的起始程式開始升級，換位子試玩互給回饋，最後領取結業證書。開啟後請先「在雲端硬碟中儲存副本」。",
+    "desc": "📮 交作業請從 Google Classroom 開啟；這裡是預覽／自學版。Colab 專題筆記本：四選一（猜數字升級、猜拳三戰兩勝、數學快問快答、文字冒險），從可以玩的起始程式開始升級，換位子試玩互給回饋，最後領取結業證書。",
     "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python5/lesson5.ipynb",
     "links": [
       {
@@ -132,7 +136,8 @@
       "Colab",
       "專題",
       "遊戲設計"
-    ]
+    ],
+    "openLabel": "預覽／自學 →"
   },
   {
     "id": "apcs",
