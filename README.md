@@ -13,6 +13,8 @@ python1/
   card.html         Scratch ↔ Python 對照卡（A4 列印）
 python2/
   lesson2.ipynb     Python 第 2 節 Colab 筆記本（人生計算機：型態轉換、運算子）
+python3/
+  lesson3.ipynb     Python 第 3 節 Colab 筆記本（購票機與猜拳：if／elif／else、random）
 apcs/
   index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
 fib/
