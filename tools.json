@@ -55,7 +55,7 @@
   },
   {
     "id": "python3",
-    "visible": true,
+    "visible": false,
     "title": "Python 第 3 節：購票機與猜拳大戰",
     "icon": "✊",
     "unit": "程式設計",
@@ -82,7 +82,7 @@
   },
   {
     "id": "python4",
-    "visible": true,
+    "visible": false,
     "title": "Python 第 4 節：猜數字大挑戰",
     "icon": "🎯",
     "unit": "程式設計",
