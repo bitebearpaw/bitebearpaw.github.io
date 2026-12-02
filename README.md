@@ -20,6 +20,8 @@ python3/
   lesson3.ipynb     Python 第 3 節 Colab 筆記本（購票機與猜拳：if／elif／else、random）
 python4/
   lesson4.ipynb     Python 第 4 節 Colab 筆記本（猜數字大挑戰：for、while）
+python5/
+  lesson5.ipynb     Python 第 5 節 Colab 筆記本（遊戲博覽會：整合專題、試玩回饋）
 apcs/
   index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
 fib/

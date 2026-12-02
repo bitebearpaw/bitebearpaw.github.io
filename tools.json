@@ -108,6 +108,33 @@
     ]
   },
   {
+    "id": "python5",
+    "visible": false,
+    "title": "Python 第 5 節：遊戲博覽會",
+    "icon": "🎪",
+    "unit": "程式設計",
+    "grade": "九年級",
+    "desc": "Colab 專題筆記本：四選一（猜數字升級、猜拳三戰兩勝、數學快問快答、文字冒險），從可以玩的起始程式開始升級，換位子試玩互給回饋，最後領取結業證書。開啟後請先「在雲端硬碟中儲存副本」。",
+    "url": "https://colab.research.google.com/github/bitebearpaw/bitebearpaw.github.io/blob/main/python5/lesson5.ipynb",
+    "links": [
+      {
+        "label": "Scratch ↔ Python 對照卡",
+        "href": "python1/card.html"
+      },
+      {
+        "label": "下載筆記本",
+        "href": "python5/lesson5.ipynb",
+        "download": "第5節_遊戲博覽會.ipynb"
+      }
+    ],
+    "tags": [
+      "Python",
+      "Colab",
+      "專題",
+      "遊戲設計"
+    ]
+  },
+  {
     "id": "apcs",
     "visible": true,
     "title": "C++ 課本習題分章評量（APCS）",
