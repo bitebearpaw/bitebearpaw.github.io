@@ -80,6 +80,10 @@ details{margin-top:10px}
 details summary{cursor:pointer;color:var(--accent);font-size:15px}
 details.locked summary{color:var(--ink2);cursor:not-allowed}
 .note{font-size:14px;color:var(--ink2);margin-top:6px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.modes button{font:inherit;font-size:15px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.modes button:hover{border-color:var(--accent)}
+.modes button.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
 footer{margin-top:40px;color:var(--ink2);font-size:13px}
 @media print{nav.chaps,.bar,.home{display:none}.q{break-inside:avoid}}
 </style>
@@ -89,11 +93,11 @@ footer{margin-top:40px;color:var(--ink2);font-size:13px}
   <a class="home" href="../">← 熊熊學資訊</a>
   <header>
     <h1>📝 C++ 課本習題分章評量</h1>
-    <p>APCS 觀念題練習：選好答案後按「交卷對答案」，會立刻批改並顯示詳解。</p>
+    <p>APCS 觀念題練習：每章有「課本習題」和「仿 APCS 練習」兩組，選好答案後按「交卷對答案」，會立刻批改並顯示詳解。</p>
   </header>
   <nav class="chaps" id="chaps"></nav>
   <main id="main"></main>
-  <footer>題目取自課本各章「學習挑戰」，供本課程學生練習使用。最佳成績只存在這台裝置的瀏覽器裡。</footer>
+  <footer>「課本習題」取自課本各章「學習挑戰」；「仿 APCS 練習」為依各章範圍自編的模擬題。供本課程學生練習使用。最佳成績只存在這台裝置的瀏覽器裡。</footer>
 </div>
 
 <script>
@@ -343,22 +347,312 @@ cout << word << endl;`, o:["C","C+","C++","C++ program"], a:2, mono:true,
 ]},
 ];
 
+/* ================================================================
+   仿 APCS 練習題：每章 7 題（格式同上方選擇題）
+   ================================================================ */
+const AP = {
+ch2: [
+ {q:"執行下列程式片段後，輸出為何？", code:R`short s = 32767;
+s = s + 1;
+cout << s;`, o:["32768","-32768","0","編譯錯誤"], a:1,
+  e:"short 佔 2 bytes（16 位元），範圍是 -32768 ~ 32767。\n32767 + 1 = 32768 超出範圍，存回 short 時發生溢位，繞回最小值 -32768。\n編譯器不會報錯，這就是溢位最危險的地方。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`char c = 'A' + 2;
+int n = c;
+cout << c << n;`, o:["C67","6767","CC","A267"], a:0, mono:true,
+  e:"'A' 的 ASCII 碼是 65，加 2 是 67，也就是 'C'。\nc 是 char，印出字元 C；n 是 int，印出數字 67 → C67。\n同一個值，型態不同，cout 印出來的樣子就不同。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`char d = '7';
+int x = d - '0';
+cout << x * 2;`, o:["14","110","77","編譯錯誤"], a:0,
+  e:"'7' 的 ASCII 碼是 55，'0' 是 48，相減得到 7（數字字元轉成數值的標準寫法）。\n7 × 2 = 14。\n(B) 110 是誤把 '7' 的 ASCII 碼 55 直接乘 2。"},
+ {q:"某程式需要存放數值 3000000000（30 億）且不能出錯，變數應宣告為哪一種型態？", o:["int","short","char","long long"], a:3, mono:true,
+  e:"int 最大約 2.1 × 10⁹（2147483647），30 億已經超過。\nlong long 佔 8 bytes，最大約 9.2 × 10¹⁸，放得下。\nAPCS 實作題常見：數字可能超過 21 億時，就要改用 long long。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int a = 7.9;
+double b = 7 / 2;
+cout << a << " " << b;`, o:["8 3.5","7 3.5","7 3","8 3"], a:2,
+  e:"int a = 7.9：小數直接捨去（不是四捨五入）→ a = 7。\n7 / 2：兩邊都是整數，先做整數除法得 3，再存進 double 變成 3.0，cout 印出 3。\n想得到 3.5 要寫 7.0 / 2 或 (double)7 / 2。"},
+ {q:"執行下列程式後，輸出為何？", code:R`#define SQ(x) x * x
+int main() {
+    cout << SQ(2 + 3);
+}`, o:["25","11","13","10"], a:1,
+  e:"#define 只做「文字替換」：SQ(2 + 3) → 2 + 3 * 2 + 3。\n先乘後加：2 + 6 + 3 = 11。\n正確寫法應加括號：#define SQ(x) ((x) * (x))，結果才會是 25。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int x = 10, y = 3;
+x = x + y;
+y = x - y;
+x = x - y;
+cout << x << " " << y;`, o:["3 10","10 3","13 10","13 3"], a:0,
+  e:"一步一步追蹤：\nx = 10 + 3 = 13\ny = 13 - 3 = 10\nx = 13 - 10 = 3\n結果 x = 3, y = 10，兩數交換了！這是「不用暫存變數」的交換寫法。"},
+],
+ch3: [
+ {q:"若 a = 7, b = 2（皆為 int），運算式 a / b * b + a % b 的值為何？", o:["7","6","8","3"], a:0, mono:true,
+  e:"a / b = 3（整數除法），3 * b = 6，a % b = 1 → 6 + 1 = 7。\n規律：對正整數來說，(a / b) * b + a % b 一定等於 a（商 × 除數 + 餘數 = 被除數）。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int x = 5, y;
+y = x++ + 3;
+x += y;
+cout << x << " " << y;`, o:["14 8","15 9","14 9","13 8"], a:0,
+  e:"x++ 是後置遞增：先用 x 原本的值 5 計算，算完才把 x 加 1。\ny = 5 + 3 = 8，此時 x = 6。\nx += y → x = 6 + 8 = 14。輸出 14 8。"},
+ {q:"若 a = 13，執行下列敘述後，輸出為何？", code:R`cout << (a >> 1) << " " << (a << 2) << " " << (a ^ 6);`, o:["6 52 11","6 52 7","7 26 11","6 26 11"], a:0,
+  e:"13 = 1101₂\na >> 1：右移 1 位 = 除以 2（捨去）→ 110₂ = 6\na << 2：左移 2 位 = 乘以 4 → 52\na ^ 6：1101 ^ 0110 = 1011₂ = 11（XOR：相同得 0、不同得 1）"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int a = 7, b = 2;
+double c = a / b;
+double d = (double)a / b;
+cout << c + d;`, o:["7","6.5","6","7.5"], a:1,
+  e:"c = a / b：整數除法得 3，再轉成 3.0。\nd = (double)a / b：先把 a 轉成 7.0，變成浮點數除法得 3.5。\nc + d = 3 + 3.5 = 6.5。\n重點：要「先」轉型再除，除完才轉就來不及了。"},
+ {q:"若 x 為正整數，且運算式 x & (x - 1) 的結果為 0，則 x 必定是？", o:["奇數","偶數","2 的次方","3 的倍數"], a:2,
+  e:"x - 1 會把 x 最右邊的 1 變成 0，並把它右邊的 0 都變成 1。\nx & (x - 1) 等於「去掉 x 最右邊的那個 1」。\n結果為 0 → x 原本只有一個位元是 1 → x 是 2 的次方（1, 2, 4, 8, …）。\n例：8 & 7 = 1000 & 0111 = 0；12 & 11 = 1100 & 1011 = 1000 = 8 ≠ 0。"},
+ {q:"n 為三位數正整數，下列哪一個運算式可以取得 n 的「十位數」？", o:["n / 10","n % 10 / 10","n / 10 % 10","n % 100"], a:2, mono:true,
+  e:"以 n = 583 為例：\nn / 10 = 58（去掉個位數）→ 58 % 10 = 8（取個位數）→ 十位數就是 8。\n(A) 58　(B) 3 / 10 = 0　(D) 83，都不對。\n口訣：/ 10 去掉最後一位、% 10 取出最後一位。"},
+ {q:"若 a = 4, b = 9, c = 6，執行下列敘述後，m 的值為何？", code:R`int m = (a > b) ? (a > c ? a : c) : (b > c ? b : c);`, o:["4","6","9","1"], a:2,
+  e:"先看外層：a > b（4 > 9）為假，執行冒號後面的 (b > c ? b : c)。\nb > c（9 > 6）為真 → m = b = 9。\n這行其實是在求三個數的最大值。"},
+],
+ch4: [
+ {q:"執行下列程式片段後，輸出為何？（注意：縮排可能騙人）", code:R`int a = 5, b = 3;
+if (a < b)
+    if (b > 0) cout << "X";
+else
+    cout << "Y";
+cout << "Z";`, o:["YZ","Z","XZ","XYZ"], a:1,
+  e:"「懸置 else」：else 會和「最近、還沒配對」的 if 配對，也就是內層的 if (b > 0)，跟縮排無關。\n外層 a < b（5 < 3）為假，整個內層 if-else 都不執行。\n最後一行一定執行 → 只輸出 Z。\n好習慣：if 後面一律加大括號 { }。"},
+ {q:"執行下列程式片段後，s 的值為何？", code:R`int k = 2, s = 0;
+switch (k) {
+    case 1: s += 1;
+    case 2: s += 2;
+    case 3: s += 3; break;
+    case 4: s += 4;
+    default: s += 10;
+}`, o:["2","5","15","19"], a:1,
+  e:"k = 2，從 case 2 進入：s += 2。\ncase 2 沒有 break，會「繼續往下執行」case 3：s += 3，遇到 break 才跳出。\ns = 2 + 3 = 5。"},
+ {q:"執行下列程式片段後，結果為何？", code:R`int a = 0, b = 5;
+if (a != 0 && b / a > 1)
+    cout << "A";
+else
+    cout << "B";`, o:["輸出 A","輸出 B","執行時發生除以 0 的錯誤","編譯錯誤"], a:1, wide:true,
+  e:"「短路求值」：&& 左邊 a != 0 已經是假，整個條件一定是假，右邊 b / a 根本不會被計算。\n所以不會除以 0，直接執行 else，輸出 B。\n這種「先檢查再運算」的寫法在 APCS 很常見。"},
+ {q:"閏年規則：「能被 4 整除但不能被 100 整除」，或「能被 400 整除」。下列哪一個條件可正確判斷 y 是閏年？", o:["y % 4 == 0 && y % 100 != 0 || y % 400 == 0","y % 4 == 0 || y % 100 != 0 && y % 400 == 0","y % 4 == 0 && y % 400 == 0","y % 100 != 0 || y % 400 == 0"], a:0, wide:true, mono:true,
+  e:"&& 的優先順序比 || 高，(A) 等於 (y%4==0 && y%100!=0) || (y%400==0)，正好是規則。\n(B) 1900 年：y%4==0 為真就成立，但 1900 不是閏年。\n(C) 2024 年不能被 400 整除，會被判成平年。\n(D) 2023 年不能被 100 整除，會被判成閏年。"},
+ {q:"有一段給等級的程式如下，當 s = 95 時，g 的值為何？", code:R`if (s >= 60) g = 'C';
+else if (s >= 80) g = 'B';
+else if (s >= 90) g = 'A';
+else g = 'F';`, o:["'A'","'B'","'C'","'F'"], a:2, mono:true,
+  e:"else if 是「由上往下，第一個成立就停」。\n95 >= 60 成立 → g = 'C'，後面的條件都不會再檢查。\n這段程式的條件順序寫反了，60 分以上全部都會拿到 C。正確應該從 >= 90 開始判斷。"},
+ {q:"若 x = 15，執行下列程式片段後，c 的值為何？", code:R`int c = 0;
+if (x % 3 == 0) c += 1;
+if (x % 5 == 0) c += 2;
+else if (x % 2 == 0) c += 4;
+else c += 8;`, o:["3","1","11","9"], a:0,
+  e:"第一個 if 是獨立的：15 % 3 == 0 → c = 1。\n第二組 if / else if / else 是另一組：15 % 5 == 0 → c = 3，後面的 else if、else 不執行。\nc = 3。\n重點：兩個獨立的 if 都會檢查；if-else if 鏈只會執行其中一個。"},
+ {q:"下列哪一個條件和 !(a > 3 || b < 2) 的結果永遠相同？", o:["a <= 3 && b >= 2","a <= 3 || b >= 2","a < 3 && b > 2","a > 3 && b < 2"], a:0, mono:true,
+  e:"笛摩根定律：!(P || Q) = !P && !Q\n!(a > 3) 是 a <= 3，!(b < 2) 是 b >= 2\n→ a <= 3 && b >= 2。\n注意 > 的相反是 <=（不是 <），|| 要變成 &&。"},
+],
+ch5: [
+ {q:"執行下列程式片段後，輸出為何？", code:R`int s = 0;
+for (int i = 1; i <= 10; i++) {
+    if (i % 3 == 0) continue;
+    s += i;
+}
+cout << s;`, o:["37","18","55","33"], a:0,
+  e:"continue 會跳過這一圈剩下的敘述，直接進入下一圈。\ni 是 3、6、9 時不會被加。\n1 + 2 + … + 10 = 55，扣掉 3 + 6 + 9 = 18 → 37。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int n = 1230, r = 0;
+while (n > 0) {
+    r = r * 10 + n % 10;
+    n /= 10;
+}
+cout << r;`, o:["321","0321","3210","1230"], a:0,
+  e:"每一圈取出 n 的個位數，接到 r 的後面：\nr = 0（n=123）→ r = 3（n=12）→ r = 32（n=1）→ r = 321（n=0）\n第一圈 r = 0 × 10 + 0 = 0，開頭的 0 不會留下來，所以輸出 321（int 不會印出前導 0）。"},
+ {q:"執行下列程式片段後，c 的值為何？", code:R`int c = 0;
+for (int i = 1; i <= 5; i++)
+    for (int j = i; j <= 5; j += 2)
+        c++;`, o:["9","15","10","8"], a:0,
+  e:"內圈 j 從 i 開始，每次加 2：\ni=1：j = 1, 3, 5 → 3 次\ni=2：j = 2, 4 → 2 次\ni=3：j = 3, 5 → 2 次\ni=4：j = 4 → 1 次\ni=5：j = 5 → 1 次\n共 3 + 2 + 2 + 1 + 1 = 9。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++)
+        cout << i * j;
+    cout << " ";
+}`, o:["1 24 369","1 22 333","1 12 123","1 24 36"], a:0,
+  e:"外圈第 i 圈，內圈 j 從 1 到 i，印出 i × j：\ni=1：1\ni=2：2 4\ni=3：3 6 9\n每圈結束印一個空白 → 1 24 369"},
+ {q:"下列程式片段中，c++ 執行的次數和 n 的關係為何？", code:R`int c = 0;
+for (int i = 1; i < n; i = i * 2)
+    c++;`, o:["O(1)","O(log n)","O(n)","O(n²)"], a:1,
+  e:"i 每圈乘以 2：1, 2, 4, 8, …，大約做 log₂n 次就會超過 n。\n例：n = 1024 時大約只跑 10 次。\n時間複雜度為 O(log n)。APCS 觀念題常考：「每次乘 2 或除 2」→ log n。"},
+ {q:"下列程式判斷正整數 n 是否為質數。空格填入哪一個條件，結果正確且迴圈次數最少？", code:R`bool prime = (n >= 2);
+for (int i = 2; ________; i++)
+    if (n % i == 0) { prime = false; break; }`, o:["i < n","i <= n","i * i <= n","i * i < n"], a:2, mono:true,
+  e:"若 n 有因數，一定有一個因數 ≤ √n，所以只要檢查到 i × i ≤ n 就夠了。\n(A) 正確但要跑約 n 次，太慢。\n(B) 錯：i = n 時 n % n == 0，所有數都會被判成「不是質數」。\n(D) 錯：n = 9 時，i = 3 不會被檢查（9 < 9 不成立），9 會被誤判成質數。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int n = 0, k = 1;
+do {
+    n += k;
+    k *= 3;
+} while (n < 50);
+cout << n << " " << k;`, o:["121 243","40 81","121 81","40 243"], a:0,
+  e:"追蹤每一圈結束時的 n、k：\n(1, 3) → (4, 9) → (13, 27) → (40, 81) → (121, 243)\n40 < 50 還要再做一圈，n 變成 121 後才不符合條件、離開迴圈。\n輸出 121 243。"},
+],
+ch6: [
+ {q:"執行下列程式片段後，輸出為何？", code:R`int a[6] = {3, 1, 4, 1, 5, 9}, p[6];
+p[0] = a[0];
+for (int i = 1; i < 6; i++)
+    p[i] = p[i - 1] + a[i];
+cout << p[4] - p[1];`, o:["10","11","6","19"], a:0,
+  e:"p 是「前綴和」：p[i] = a[0] + a[1] + … + a[i]\np = {3, 4, 8, 9, 14, 23}\np[4] - p[1] = 14 - 4 = 10，也就是 a[2] + a[3] + a[4] = 4 + 1 + 5。\n前綴和可以用一次減法算出任一區間的總和，APCS 實作題很常用。"},
+ {q:"執行下列程式片段後，s 的值為何？", code:R`int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+int s = 0;
+for (int i = 0; i < 3; i++)
+    for (int j = 0; j < 3; j++)
+        if (i < j) s += m[i][j];`, o:["11","15","19","45"], a:0,
+  e:"i < j 表示「列號小於行號」，是主對角線右上方的元素：\nm[0][1] = 2、m[0][2] = 3、m[1][2] = 6 → 2 + 3 + 6 = 11。\n(B) 15 是對角線和，(C) 19 是左下方，(D) 45 是全部。"},
+ {q:"執行下列程式片段後，陣列 a 的內容為何？", code:R`int a[5] = {5, 2, 4, 1, 3};
+for (int i = 0; i < 4; i++)
+    if (a[i] > a[i + 1]) {
+        int t = a[i]; a[i] = a[i + 1]; a[i + 1] = t;
+    }`, o:["2 4 1 3 5","1 2 3 4 5","2 5 4 1 3","2 1 4 3 5"], a:0,
+  e:"這是泡沫排序的「一輪」，相鄰兩個比較，前面比較大就交換：\ni=0：5 > 2 換 → 2 5 4 1 3\ni=1：5 > 4 換 → 2 4 5 1 3\ni=2：5 > 1 換 → 2 4 1 5 3\ni=3：5 > 3 換 → 2 4 1 3 5\n一輪結束後，最大值 5 被推到最後面，但整體還沒排好。"},
+ {q:"在 1000 筆「已排序」的資料中使用二分搜尋法，最壞情況下大約要比較幾次？", o:["10","32","500","1000"], a:0,
+  e:"二分搜尋每比較一次，範圍就砍掉一半：1000 → 500 → 250 → … → 1。\n2¹⁰ = 1024 ≥ 1000，所以最多約 10 次。時間複雜度 O(log n)。\n(D) 1000 次是循序搜尋的最壞情況。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`int a[8] = {2, 0, 3, 2, 2, 1, 3, 0};
+int cnt[4] = {0};
+for (int i = 0; i < 8; i++)
+    cnt[a[i]]++;
+for (int i = 0; i < 4; i++)
+    cout << cnt[i];`, o:["2132","2312","1232","2123"], a:0,
+  e:"cnt[a[i]]++ 是用「值當索引」來計數：cnt[k] 記錄數字 k 出現幾次。\n0 出現 2 次、1 出現 1 次、2 出現 3 次、3 出現 2 次 → 2132。"},
+ {q:"下列程式想把陣列「向右循環移動一格」，但執行後 a 的內容為何？", code:R`int a[5] = {1, 2, 3, 4, 5};
+int t = a[4];
+for (int i = 1; i < 5; i++)
+    a[i] = a[i - 1];
+a[0] = t;`, o:["5 1 2 3 4","5 1 1 1 1","1 1 1 1 5","2 3 4 5 1"], a:1,
+  e:"從前往後複製會「蓋掉」還沒搬的資料：\na[1] = a[0] = 1 → a[2] = a[1] = 1 → … 全部變成 1。\n最後 a[0] = t = 5 → 5 1 1 1 1。\n正確寫法要從後往前：for (int i = 4; i > 0; i--) a[i] = a[i - 1];"},
+ {q:"宣告 int a[4][5]，a[0][0] 的位址為 1000，每個 int 佔 4 bytes。a[2][3] 的位址為何？", o:["1052","1044","1048","1013"], a:0,
+  e:"C++ 二維陣列以「列」為主存放，每列 5 個元素。\na[2][3] 前面有 2 整列（2 × 5 = 10 個）再加 3 個 → 第 13 個元素。\n位址 = 1000 + 13 × 4 = 1052。\n(B) 誤用每列 4 個；(D) 忘了乘 4 bytes。"},
+],
+ch7: [
+ {q:"執行下列程式片段後，輸出為何？", code:R`string s = "XYZab";
+for (int i = 0; i < s.size(); i++)
+    if (s[i] >= 'A' && s[i] <= 'Z')
+        s[i] = (s[i] - 'A' + 3) % 26 + 'A';
+cout << s;`, o:["ABCab","ABCde","[\\]ab","XYZde"], a:0, mono:true,
+  e:"這是凱薩密碼：大寫字母往後移 3 個，超過 Z 就繞回 A。\nX：(23 + 3) % 26 = 0 → 'A'；Y → 'B'；Z → 'C'\n小寫字母不符合條件，不會改變 → ABCab。\n(C) 是忘了 % 26，直接加 3 會跑到 ASCII 的 [ \\ ] 符號。"},
+ {q:"若 string a = \"apple\", b = \"app\", c = \"banana\", d = \"Apple\"; 下列比較何者為 true？", o:["a < b","c < a","d < c","a == d"], a:2, mono:true,
+  e:"string 依「字典順序」逐字比較 ASCII 碼：\n(A) \"app\" 是 \"apple\" 的開頭，較短的比較小 → a > b，假。\n(B) 'b' > 'a' → c > a，假。\n(C) 'A'(65) < 'b'(98) → d < c，真 ✔\n(D) 大小寫不同，不相等。\n記住：大寫字母的 ASCII 碼都比小寫小。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`string s = "banana";
+int cnt[26] = {0};
+for (char ch : s)
+    cnt[ch - 'a']++;
+cout << cnt[0] << cnt[1] << cnt[13];`, o:["312","321","132","213"], a:0,
+  e:"ch - 'a' 把小寫字母轉成 0 ~ 25 的索引：'a' → 0、'b' → 1、'n' → 13。\nbanana 中 a 有 3 個、b 有 1 個、n 有 2 個 → 312。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`string s = "APCS-2026-JAN";
+int p = s.find('-');
+string t = s.substr(p + 1, 4);
+cout << t << p;`, o:["20264","20265","-2024","2026-4"], a:0, mono:true,
+  e:"find 回傳第一個 '-' 的索引：A0 P1 C2 S3 -4 → p = 4。\nsubstr(5, 4)：從索引 5 開始取 4 個字元 → \"2026\"。\n輸出 t 再接 p → 20264。"},
+ {q:"執行下列程式片段後，w 的值為何？", code:R`string s = "  I love  APCS ";
+int w = 0;
+for (int i = 0; i < s.size(); i++)
+    if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))
+        w++;`, o:["3","4","5","2"], a:0,
+  e:"條件的意思是「這格不是空白，而且它是開頭或前一格是空白」→ 也就是一個單字的第一個字母。\n單字 I、love、APCS 各算一次 → 3。多個連續空白不會被多算。\n補充：i == 0 寫在 || 左邊，利用短路求值，避免存取 s[-1]。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`string s = "4071";
+int n = 0;
+for (char c : s)
+    n = n * 10 + (c - '0');
+cout << n + 1;`, o:["4072","40711","4071","13"], a:0,
+  e:"把數字字串轉成整數：\nn = 4 → 40 → 407 → 4071\nn 是 int，n + 1 = 4072（數字相加，不是字串串接）。\n(B) 是把字串接上 \"1\" 的結果；(D) 是各位數字和 + 1。"},
+ {q:"執行下列程式片段後，輸出為何？", code:R`char s[20] = "Hi APCS";
+cout << strlen(s) << " " << sizeof(s);`, o:["7 20","8 20","7 8","8 8"], a:0,
+  e:"strlen 計算到 '\\0' 之前的字元數：H i 空白 A P C S，共 7 個（空白也算）。\nsizeof 是整個陣列佔的空間：宣告了 20 個 char → 20。\n兩者不同：strlen 是「內容長度」，sizeof 是「陣列大小」。"},
+],
+ch8: [
+ {q:"執行下列程式後，輸出為何？", code:R`void f(int a, int &b) {
+    a = a * 2;
+    b = b + a;
+}
+int main() {
+    int x = 3, y = 4;
+    f(x, y);
+    cout << x << " " << y;
+}`, o:["3 10","6 10","3 4","6 7"], a:0,
+  e:"a 是「傳值」：拿到 x 的複本，改 a 不影響 x，x 仍是 3。\nb 是「傳參考」（int &b）：b 就是 y 本人。\na = 6，b = 4 + 6 = 10 → y 變成 10。輸出 3 10。"},
+ {q:"執行下列程式後，輸出為何？", code:R`int cnt() {
+    static int c = 0;
+    c += 2;
+    return c;
+}
+int main() {
+    int s = 0;
+    for (int i = 0; i < 3; i++)
+        s += cnt();
+    cout << s;
+}`, o:["12","6","2","18"], a:0,
+  e:"static 區域變數只會初始化一次，函數結束後值會保留。\n第 1 次回傳 2、第 2 次 4、第 3 次 6 → s = 2 + 4 + 6 = 12。\n若拿掉 static，每次都從 0 開始，答案會是 2 + 2 + 2 = 6。"},
+ {q:"執行下列程式後，輸出為何？", code:R`int x = 10;
+void g() { x = x + 5; }
+void h() { cout << x << " "; }
+int main() {
+    int x = 1;
+    g();
+    h();
+    cout << x;
+}`, o:["15 1","6 6","15 15","10 1"], a:0,
+  e:"g() 和 h() 裡看不到 main 的區域變數，它們用的是全域變數 x（10）。\ng() 讓全域 x 變成 15，h() 印出 15。\nmain 裡的 x 是另一個同名的區域變數，仍然是 1。輸出 15 1。"},
+ {q:"呼叫下列函式 f(5)，其回傳值為何？", code:R`int f(int n) {
+    if (n <= 1) return 1;
+    return f(n - 1) + 2 * f(n - 2);
+}`, o:["21","11","43","15"], a:0,
+  e:"由小算到大最不容易錯：\nf(0) = 1、f(1) = 1\nf(2) = f(1) + 2 × f(0) = 3\nf(3) = f(2) + 2 × f(1) = 5\nf(4) = f(3) + 2 × f(2) = 11\nf(5) = f(4) + 2 × f(3) = 11 + 10 = 21"},
+ {q:"呼叫 p(13) 後，輸出為何？", code:R`void p(int n) {
+    if (n == 0) return;
+    p(n / 2);
+    cout << n % 2;
+}`, o:["1101","1011","13","0110"], a:0,
+  e:"p(13) → p(6) → p(3) → p(1) → p(0) 直接返回。\n印的動作在遞迴呼叫「之後」，所以返回時由內而外印：\np(1) 印 1、p(3) 印 1、p(6) 印 0、p(13) 印 1 → 1101\n這正是 13 的二進位。若把 cout 放到遞迴呼叫前面，會印出反過來的 1011。"},
+ {q:"執行下列程式後，cnt 的值為何？", code:R`int cnt = 0;
+int fib(int n) {
+    cnt++;
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+int main() {
+    fib(5);
+    cout << cnt;
+}`, o:["15","5","8","9"], a:0,
+  e:"設 C(n) 為呼叫 fib(n) 的總次數：C(n) = 1 + C(n-1) + C(n-2)，C(0) = C(1) = 1。\nC(2) = 3、C(3) = 5、C(4) = 9、C(5) = 15。\n費氏數列直接遞迴會重複計算很多次，次數大約以指數成長。"},
+ {q:"下列以遞迴求最大公因數（輾轉相除法），空格應填入？", code:R`int gcd(int a, int b) {
+    if (b == 0) return a;
+    return ____________;
+}`, o:["gcd(b, a % b)","gcd(a % b, b)","gcd(a, a % b)","gcd(b, b % a)"], a:0, mono:true,
+  e:"輾轉相除法：gcd(a, b) = gcd(b, a % b)，直到 b 為 0，此時 a 就是答案。\n例：gcd(84, 36) → gcd(36, 12) → gcd(12, 0) = 12。\n(B) gcd(12, 36) 之後又變成 gcd(12, 36) 會無窮遞迴。"},
+],
+};
+/* 題庫裡多數正解寫在 (A)；載入時把選項「旋轉」到下列指定位置，讓答案平均分散，
+   詳解中的 (A)~(D) 也會跟著換成新的代號。 */
+const AP_POS = { ch2:"CADBDBA", ch3:"BDACADC", ch4:"DBCACBD", ch5:"ACBDBAC", ch6:"CDBADBC", ch7:"BACDACD", ch8:"DCABBDA" };
+const rotateQ = (q, t) => {
+  const r = (t - q.a + 4) % 4, o = [];
+  q.o.forEach((x, j) => o[(j + r) % 4] = x);
+  const e = q.e.replace(/\(([A-D])\)/g, (_, ch) => `(${"ABCD"[("ABCD".indexOf(ch) + r) % 4]})`);
+  return { ...q, o, a: t, e };
+};
+CH.forEach(c => c.ap = (AP[c.id] || []).map((q, i) => rotateQ(q, "ABCD".indexOf(AP_POS[c.id][i]))));
+
 /* ================================================================ */
 const L = ["A","B","C","D"];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
-const state = {};                       // 每章作答狀態 { picks:[], graded:bool }
-CH.forEach(c => state[c.id] = { picks: Array(c.mc.length).fill(null), graded: false });
-const best = id => { const v = localStorage.getItem("apcs-best-" + id); return v === null ? null : +v; };
+const state = {};                       // 作答狀態 { picks:[], graded:bool }，key = 章 id 或 章 id + "-ap"
+CH.forEach(c => {
+  state[c.id] = { picks: Array(c.mc.length).fill(null), graded: false };
+  state[c.id + "-ap"] = { picks: Array(c.ap.length).fill(null), graded: false };
+});
+const best = k => { const v = localStorage.getItem("apcs-best-" + k); return v === null ? null : +v; };
 
-let cur = CH[0].id, armed = false;
+let cur = CH[0].id, mode = "mc", armed = false;   // mode："mc" 課本習題、"ap" 仿 APCS
+const key = () => mode === "ap" ? cur + "-ap" : cur;
+const list = c => mode === "ap" ? c.ap : c.mc;
 
 function renderNav() {
   document.getElementById("chaps").innerHTML = CH.map(c => {
-    const b = best(c.id);
+    const b = best(c.id), b2 = best(c.id + "-ap");
     const [no, nm] = c.title.split("　");
-    return `<button class="${c.id === cur ? "on" : ""}" data-id="${c.id}" title="${esc(c.title)}">
-      <span class="no"><span>${esc(no)}</span>${b !== null ? `<span class="bs">★ ${b}</span>` : ""}</span>
+    const bs = [b !== null ? `★${b}` : "", b2 !== null ? `🎯${b2}` : ""].filter(x => x).join(" ");
+    return `<button class="${c.id === cur ? "on" : ""}" data-id="${c.id}" title="${esc(c.title)}（★ 課本習題最佳／🎯 仿 APCS 最佳）">
+      <span class="no"><span>${esc(no)}</span>${bs ? `<span class="bs">${bs}</span>` : ""}</span>
       <span class="nm">${esc(nm)}</span></button>`;
   }).join("");
   const on = document.querySelector("nav.chaps button.on");
@@ -366,11 +660,15 @@ function renderNav() {
 }
 
 function render() {
-  const c = CH.find(x => x.id === cur), st = state[cur];
+  const c = CH.find(x => x.id === cur), st = state[key()], qs = list(c);
   armed = false;
-  let h = `<h2>${esc(c.title)}</h2><p class="sub">選擇題 ${c.mc.length} 題${c.apps ? `・應用題 ${c.apps.length} 題（交卷後可看參考解答）` : ""}，交卷後換算成 100 分。</p>`;
+  let h = `<h2>${esc(c.title)}</h2>
+    <div class="modes"><button data-mode="mc" class="${mode === "mc" ? "on" : ""}">📘 課本習題</button><button data-mode="ap" class="${mode === "ap" ? "on" : ""}">🎯 仿 APCS 練習</button></div>`;
+  h += mode === "ap"
+    ? `<p class="sub">仿 APCS 觀念題 ${qs.length} 題：程式追蹤、找錯、填空，交卷後換算成 100 分。</p>`
+    : `<p class="sub">選擇題 ${qs.length} 題${c.apps ? `・應用題 ${c.apps.length} 題（交卷後可看參考解答）` : ""}，交卷後換算成 100 分。</p>`;
   h += `<div class="score" id="score"></div><div id="qs">`;
-  c.mc.forEach((q, i) => {
+  qs.forEach((q, i) => {
     h += `<div class="q" id="q${i}"><div class="qh"><span class="qn">${i + 1}.</span><div class="qt">${fmt(q.q)}</div><span class="mark"></span></div>`;
     if (q.code) h += `<pre>${esc(q.code)}</pre>`;
     h += `<div class="opts${q.wide ? " wide" : ""}">` + q.o.map((o, j) =>
@@ -378,7 +676,7 @@ function render() {
     h += `<div class="exp"><b>答案 (${L[q.a]})</b>\n${fmt(q.e)}</div></div>`;
   });
   h += `</div><div class="bar"><button class="btn" id="submit">交卷對答案</button><span class="hint" id="hint"></span></div>`;
-  if (c.apps) {
+  if (c.apps && mode === "mc") {
     h += `<h3 class="sec">二、應用題</h3><p class="sub">先自己在編輯器寫寫看，交卷後才能打開參考解答。</p>`;
     c.apps.forEach((a, i) => {
       h += `<div class="q"><div class="qh"><span class="qn">${i + 1}.</span><div class="qt" style="white-space:pre-line">${fmt(a.q)}</div></div>
@@ -393,7 +691,7 @@ function render() {
 
 function syncPicks() {
   document.querySelectorAll(".q[id^=q]").forEach((el, i) =>
-    el.querySelectorAll(".opt").forEach(o => o.classList.toggle("picked", state[cur].picks[i] === +o.dataset.j)));
+    el.querySelectorAll(".opt").forEach(o => o.classList.toggle("picked", state[key()].picks[i] === +o.dataset.j)));
 }
 
 function lockApps(lock) {
@@ -405,10 +703,10 @@ function lockApps(lock) {
 }
 
 function grade(save) {
-  const c = CH.find(x => x.id === cur), st = state[cur];
+  const c = CH.find(x => x.id === cur), st = state[key()], qs = list(c);
   st.graded = true;
   let right = 0; const wrong = [];
-  c.mc.forEach((q, i) => {
+  qs.forEach((q, i) => {
     const el = document.getElementById("q" + i), p = st.picks[i], ok = p === q.a;
     if (ok) right++; else wrong.push(i);
     el.classList.remove("miss");
@@ -422,16 +720,16 @@ function grade(save) {
     });
   });
   document.getElementById("qs").classList.add("graded");
-  const score = Math.round(right / c.mc.length * 100);
+  const score = Math.round(right / qs.length * 100);
   if (save) {
-    const b = best(cur);
-    if (b === null || score > b) localStorage.setItem("apcs-best-" + cur, score);
+    const b = best(key());
+    if (b === null || score > b) localStorage.setItem("apcs-best-" + key(), score);
     renderNav();
   }
   const msg = score === 100 ? "全對！太厲害了 🎉" : score >= 80 ? "很不錯！把錯的題目看懂就更穩了。" : score >= 60 ? "及格了，看看詳解，再挑戰一次！" : "別灰心，先看懂詳解，再重新作答一次。";
   const sc = document.getElementById("score");
   sc.className = "score show";
-  sc.innerHTML = `<div class="big">${score} <small>分（答對 ${right} / ${c.mc.length} 題）</small></div><p>${msg}</p>
+  sc.innerHTML = `<div class="big">${score} <small>分（答對 ${right} / ${qs.length} 題）</small></div><p>${msg}</p>
     ${wrong.length ? `<div class="jump">${wrong.map(i => `<a href="#q${i}">第 ${i + 1} 題</a>`).join("")}</div>` : ""}
     <div class="bar" style="margin:14px 0 0">
       ${wrong.length ? `<label class="toggle"><input type="checkbox" id="onlywrong"> 只看錯的題目</label>` : ""}
@@ -446,7 +744,7 @@ function grade(save) {
 
 document.getElementById("chaps").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  cur = b.dataset.id; history.replaceState(null, "", "#" + cur);
+  cur = b.dataset.id; history.replaceState(null, "", "#" + key());
   renderNav(); render(); window.scrollTo({ top: 0 });
 });
 
@@ -454,7 +752,7 @@ document.getElementById("main").addEventListener("change", e => {
   if (e.target.id === "onlywrong") { document.getElementById("qs").classList.toggle("onlywrong", e.target.checked); return; }
   if (e.target.type !== "radio") return;
   const i = +e.target.name.slice(1);
-  state[cur].picks[i] = +e.target.value;
+  state[key()].picks[i] = +e.target.value;
   document.getElementById("q" + i).classList.remove("miss");
   syncPicks();
   armed = false; document.getElementById("hint").textContent = "";
@@ -463,13 +761,19 @@ document.getElementById("main").addEventListener("change", e => {
 
 document.getElementById("main").addEventListener("click", e => {
   if (e.target.closest("details.locked summary")) { e.preventDefault(); return; }
+  const mb = e.target.closest(".modes button");
+  if (mb) {
+    if (mb.dataset.mode === mode) return;
+    mode = mb.dataset.mode; history.replaceState(null, "", "#" + key());
+    render(); return;
+  }
   if (e.target.id === "retry" || e.target.id === "retry2") {
     const c = CH.find(x => x.id === cur);
-    state[cur] = { picks: Array(c.mc.length).fill(null), graded: false };
+    state[key()] = { picks: Array(list(c).length).fill(null), graded: false };
     render(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
   }
   if (e.target.id !== "submit") return;
-  const miss = state[cur].picks.map((p, i) => p === null ? i : -1).filter(i => i >= 0);
+  const miss = state[key()].picks.map((p, i) => p === null ? i : -1).filter(i => i >= 0);
   if (miss.length && !armed) {
     armed = true;
     miss.forEach(i => document.getElementById("q" + i).classList.add("miss"));
@@ -481,8 +785,8 @@ document.getElementById("main").addEventListener("click", e => {
   grade(true);
 });
 
-const fromHash = location.hash.slice(1);
-if (CH.some(c => c.id === fromHash)) cur = fromHash;
+const fromHash = location.hash.slice(1).replace(/-ap$/, "");
+if (CH.some(c => c.id === fromHash)) { cur = fromHash; if (location.hash.endsWith("-ap")) mode = "ap"; }
 renderNav(); render();
 </script>
 </body>
