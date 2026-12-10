@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APCS（舊制）實作題難度分級</title>
+<meta name="claude:search" content="A filterable list of 105 old-system APCS programming practice problems grouped into four difficulty tiers (入門, 基礎, 中階, 進階) by topic and exam slot number. Users can search by ID or name, filter by tier or topic category, and see counts per tier.">
+<style>
+  :root {
+    --bg: #faf9f6; --card: #ffffff; --text: #1f1d1a; --muted: #6b665e; --line: #e6e2da;
+    --t1: #3f8f5b; --t2: #3b7bb8; --t3: #c08a2b; --t4: #b5473a; --accent: #5b4bc4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1916; --card: #24221e; --text: #ece9e2; --muted: #a39d92; --line: #3a372f;
+      --t1: #6cc28a; --t2: #7fb3e6; --t3: #e6b865; --t4: #e6887b; --accent: #a79cf0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+  .sub a { color: var(--accent); }
+  .method {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; font-size: 0.92rem; color: var(--muted); margin-bottom: 22px;
+  }
+  .method strong { color: var(--text); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center; }
+  .controls input, .controls select {
+    padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--text); font-size: 0.95rem;
+  }
+  .controls input { flex: 1 1 220px; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+  }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  section.tier { margin-bottom: 26px; }
+  .tier-head {
+    display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px;
+    padding-bottom: 6px; border-bottom: 2px solid currentColor;
+  }
+  .tier-head h2 { font-size: 1.2rem; margin: 0; }
+  .tier-head .count { color: var(--muted); font-size: 0.9rem; }
+  .t1 { color: var(--t1); } .t2 { color: var(--t2); } .t3 { color: var(--t3); } .t4 { color: var(--t4); }
+  .cat-group { margin: 10px 0 14px; }
+  .cat-name { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid currentColor;
+    border-radius: 8px; padding: 9px 12px; font-size: 0.93rem;
+  }
+  .item code { font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; color: var(--muted); margin-right: 6px; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  .hidden { display: none !important; }
+  .item a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>APCS（舊制）實作題難度分級</h1>
+  <p class="sub">題目來源：<a href="https://hackmd.io/@cube/S1YYMGkmF" rel="noopener">APCS（舊制）程式設計實作題-題目分類</a>，共 105 題。</p>
+
+  <div class="method">
+    <strong>分級依據（推測，非官方評等）：</strong>有題號的題目以考試題號為主要依據（第 1 題最簡單、第 4 題最難），再依主題微調（DP、圖論、併查集等偏難）。沒有題號的題目只依主題估計。「中階」範圍很大，同一級內難度差異也不小。
+  </div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="搜尋題號或題目名稱…" aria-label="搜尋">
+    <select id="cat" aria-label="分類">
+      <option value="">全部分類</option>
+    </select>
+  </div>
+
+  <div class="tiers" id="tierChips" role="group" aria-label="難度篩選"></div>
+
+  <div id="out"></div>
+</div>
+
+<script>
+const TIERS = [
+  { key: "入門", cls: "t1", note: "題號 1、主題單純" },
+  { key: "基礎", cls: "t2", note: "題號 2、陣列與字串為主" },
+  { key: "中階", cls: "t3", note: "題號 3、搜尋／DFS／BFS／基礎 DP" },
+  { key: "進階", cls: "t4", note: "題號 4、進階 DP／圖論／二分搜＋其他" }
+];
+
+const ITEMS = [
+  // 入門
+  ["e286","籃球比賽","條件判斷","入門"],["c461","邏輯運算子","條件判斷","入門"],["e283","小崴的特殊編碼","條件判斷","入門"],["g275","七言對聯","條件判斷","入門"],["k731","路徑偵測","條件判斷","入門"],
+  ["f312","人力分配","迴圈","入門"],["f605","購買力","迴圈","入門"],["h026","猜拳","迴圈","入門"],["h081","程式交易","迴圈","入門"],["i428","巴士站牌","迴圈","入門"],["j605","程式考試","迴圈","入門"],["m370","機械鼠","迴圈","入門"],["m931","遊戲選角","迴圈","入門"],["o711","裝飲料","迴圈","入門"],["o076","特技表演","迴圈","入門"],["q181","等紅綠燈","迴圈","入門"],["q836","小心陷阱","迴圈","入門"],
+  ["g595","修補圍籬","陣列","入門"],["b964","成績指標","陣列","入門"],["201910-1","樂曲修改","陣列","入門"],["f579","購物車","陣列","入門"],["i399","數字遊戲","陣列","入門"],
+  ["c290","秘密差","字串","入門"],
+  ["c294","三角形辨別","函式（遞迴）","入門"],
+  // 基礎
+  ["c295","最大和","陣列","基礎"],["c291","小群體","陣列","基礎"],["e313","最少相異字母","陣列","基礎"],["201910-2","洗牌","陣列","基礎"],["f313","人口遷移","陣列","基礎"],["f606","流量","陣列","基礎"],["g276","魔王迷宮","陣列","基礎"],["g596","動線安排","陣列","基礎"],["h027","矩陣總和","陣列","基礎"],["h082","贏家預測","陣列","基礎"],["j123","運貨站","陣列","基礎"],["k732","特殊位置","陣列","基礎"],["m371","卡牌遊戲","陣列","基礎"],["m932","蜜蜂觀察","陣列","基礎"],["o077","電子畫布","陣列","基礎"],["o712","蒐集寶石","陣列","基礎"],
+  ["c462","交錯字串","字串","基礎"],["e294","小崴的新發現","字串","基礎"],["i400","字串解碼","字串","基礎"],["j606","造字程式","字串","基礎"],["q182","字串操作","字串","基礎"],["q837","轉盤得分","字串","基礎"],
+  ["f640","合成函數","函式（遞迴）","基礎"],
+  ["f580","骰子","模擬","基礎"],
+  // 中階
+  ["f638","支點切割","函式（遞迴）","中階"],["f637","DF-expression","函式（遞迴）","中階"],["d007","子集合的和","函式（遞迴）","中階"],["j124","石窟探險","函式（遞迴）","中階"],["j607","先加後乘與函數","函式（遞迴）","中階"],["k733","磁軌移動序列","函式（遞迴）","中階"],
+  ["b966","線段覆蓋長度","排序","中階"],["g277","幸運數字","排序","中階"],
+  ["d029","帶著板凳排雞排的高人","搜尋","中階"],["f581","圓環出口","搜尋","中階"],
+  ["c296","定時K彈","模擬","中階"],["c292","數字龍捲風","模擬","中階"],["201806","工作排程","模擬","中階"],["i401","雷射測試","模擬","中階"],
+  ["c471","物品堆疊","Greedy","中階"],["g597","生產線","Greedy","中階"],
+  ["d028","最接近的高人","堆疊","中階"],["h028","砍樹","堆疊","中階"],["q838","貪心闖關","堆疊","中階"],
+  ["c463","樹狀圖分析","DFS","中階"],["e287","機器人的路徑","DFS","中階"],["o078","缺字問題","DFS","中階"],["q183","重組問題","DFS","中階"],
+  ["f166","傳送點","BFS","中階"],["m372","搬家","BFS","中階"],["o713","連鎖反應","BFS","中階"],
+  ["d064","反序數量","分治","中階"],
+  ["f607","切割費用","STL","中階"],["e288","互補CP","STL","中階"],["e289","美麗的彩帶","STL","中階"],["h083","數位占卜","STL","中階"],
+  ["e465","置物櫃分配","DP","中階"],["d080","階梯數字","DP","中階"],["d082","刪除邊界","DP","中階"],["f314","勇者修煉","DP","中階"],
+  ["m933","邏輯電路","圖","中階"],
+  // 進階
+  ["c575","基地台","搜尋","進階"],["h084","牆上海報","搜尋","進階"],["j125","蓋步道","搜尋","進階"],["o079","最佳選擇","搜尋","進階"],
+  ["c297","棒球遊戲","模擬","進階"],
+  ["j608","機器出租","Greedy","進階"],
+  ["b967","血緣關係","DFS","進階"],["g598","真假子圖","DFS","進階"],
+  ["f315","低地距離","分治","進階"],
+  ["f608","飛黃騰達","DP","進階"],["f582","病毒演化","DP","進階"],["g278","美食博覽會","DP","進階"],["i402","內積","DP","進階"],["m373","投資遊戲","DP","進階"],["m934","合併成本","DP","進階"],["o714","搭到終點","DP","進階"],["q184","分組開會","DP","進階"],
+  ["f163","貨物分配","樹","進階"],
+  ["d101","紅白彩帶（併查集）","圖","進階"],["k734","開啟寶盒","圖","進階"],["q839","分組遊戲","圖","進階"]
+].map(([id,name,cat,tier]) => ({id,name,cat,tier}));
+
+let activeTier = "";
+
+// zerojudge for e/c/f/... ids, TCIRC judge for d### ids; 201910/201806 have no link
+function linkOf(id) {
+  if (/^d\d{3}$/.test(id)) return "https://judge.tcirc.tw/problem/" + id;
+  if (/^[a-z]\d{3}$/.test(id)) return "https://zerojudge.tw/ShowProblem?problemid=" + id;
+  return null;
+}
+const $ = (s) => document.querySelector(s);
+
+// fill category dropdown
+const cats = [...new Set(ITEMS.map(i => i.cat))];
+cats.forEach(c => {
+  const o = document.createElement("option");
+  o.value = c; o.textContent = c;
+  $("#cat").appendChild(o);
+});
+
+// tier chips
+function renderChips() {
+  const wrap = $("#tierChips");
+  wrap.innerHTML = "";
+  const all = mkChip("全部", "", ITEMS.length);
+  wrap.appendChild(all);
+  TIERS.forEach(t => {
+    const n = ITEMS.filter(i => i.tier === t.key).length;
+    wrap.appendChild(mkChip(t.key, t.key, n, t.cls));
+  });
+}
+function mkChip(label, value, n, cls = "") {
+  const b = document.createElement("button");
+  b.className = "chip " + cls;
+  b.type = "button";
+  b.textContent = `${label} (${n})`;
+  b.setAttribute("aria-pressed", String(activeTier === value));
+  b.addEventListener("click", () => { activeTier = value; renderChips(); render(); });
+  return b;
+}
+
+function render() {
+  const q = $("#search").value.trim().toLowerCase();
+  const cat = $("#cat").value;
+  const out = $("#out");
+  out.innerHTML = "";
+  let total = 0;
+
+  TIERS.forEach(t => {
+    if (activeTier && activeTier !== t.key) return;
+    const items = ITEMS.filter(i =>
+      i.tier === t.key &&
+      (!cat || i.cat === cat) &&
+      (!q || i.id.toLowerCase().includes(q) || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q))
+    );
+    if (!items.length) return;
+    total += items.length;
+
+    const sec = document.createElement("section");
+    sec.className = "tier";
+    sec.innerHTML = `<div class="tier-head ${t.cls}"><h2>${t.key}</h2><span class="count">${items.length} 題 · ${t.note}</span></div>`;
+
+    const groups = {};
+    items.forEach(i => (groups[i.cat] ||= []).push(i));
+    Object.keys(groups).forEach(c => {
+      const g = document.createElement("div");
+      g.className = "cat-group";
+      g.innerHTML = `<div class="cat-name">${c}</div><div class="grid"></div>`;
+      const grid = g.querySelector(".grid");
+      groups[c].forEach(i => {
+        const d = document.createElement("div");
+        d.className = "item " + t.cls;
+        const code = document.createElement("code");
+        code.textContent = i.id;
+        d.appendChild(code);
+        const u = linkOf(i.id);
+        if (u) {
+          const a = document.createElement("a");
+          a.href = u; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = i.name;
+          d.appendChild(a);
+        } else {
+          d.appendChild(document.createTextNode(i.name));
+        }
+        grid.appendChild(d);
+      });
+      sec.appendChild(g);
+    });
+    out.appendChild(sec);
+  });
+
+  if (!total) out.innerHTML = `<div class="empty">沒有符合條件的題目。</div>`;
+}
+
+$("#search").addEventListener("input", render);
+$("#cat").addEventListener("change", render);
+renderChips();
+render();
+</script>
+</body>
+</html>

@@ -157,6 +157,23 @@
     "links": []
   },
   {
+    "id": "apcs-levels",
+    "visible": false,
+    "title": "APCS（舊制）實作題難度分級",
+    "icon": "🧗",
+    "unit": "程式設計",
+    "grade": "八年級",
+    "desc": "105 題 APCS 舊制實作題依入門／基礎／中階／進階分級，可依難度、主題分類篩選或搜尋題號，點題目直接開啟 ZeroJudge。",
+    "url": "apcs-levels/",
+    "tags": [
+      "APCS",
+      "C++",
+      "實作題",
+      "刷題"
+    ],
+    "links": []
+  },
+  {
     "id": "fib",
     "visible": true,
     "title": "費式數列：函數呼叫與記憶體",
