@@ -158,8 +158,8 @@
   },
   {
     "id": "apcs-levels",
-    "visible": false,
-    "title": "APCS（舊制）實作題難度分級",
+    "visible": true,
+    "title": "APCS實作題難度分級",
     "icon": "🧗",
     "unit": "程式設計",
     "grade": "八年級",
