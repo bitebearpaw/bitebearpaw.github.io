@@ -11,16 +11,12 @@ index.html          首頁（從 tools.json 讀取工具清單）
 tools.json          工具清單（用後台編輯）
 admin/
   index.html        後台：公告／隱藏、編輯標籤與說明、排序、新增、刪除
-python1/
-  lesson1.ipynb     Python 第 1 節 Colab 筆記本（從積木到文字、Bug 獵人）
+python/
   card.html         Scratch ↔ Python 對照卡（A4 列印；加 ?lesson=1～4 突顯該節）
-python2/
+  lesson1.ipynb     Python 第 1 節 Colab 筆記本（從積木到文字、Bug 獵人）
   lesson2.ipynb     Python 第 2 節 Colab 筆記本（人生計算機：型態轉換、運算子）
-python3/
   lesson3.ipynb     Python 第 3 節 Colab 筆記本（購票機與猜拳：if／elif／else、random）
-python4/
   lesson4.ipynb     Python 第 4 節 Colab 筆記本（猜數字大挑戰：for、while）
-python5/
   lesson5.ipynb     Python 第 5 節 Colab 筆記本（遊戲博覽會：整合專題、試玩回饋）
 apcs/
   index.html        C++ 課本習題分章評量（APCS 觀念題，自動批改＋詳解）
